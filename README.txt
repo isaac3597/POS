@@ -1,4 +1,4 @@
-SIMPLE PHP + MYSQL POINT OF SALE (POS)
+PAMOJA SUPERMARKET - PHP + MYSQL POINT OF SALE (POS)
 
 FEATURES
 - Product catalogue and stock quantities

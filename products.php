@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products | Simple POS</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="topbar"><a class="brand" href="index.php">Simple<span>POS</span></a><nav>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><a class="brand" href="index.php">Pamoja<span> Supermarket</span></a><nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
         <a href="pos.php">New sale</a><a href="sales.php">Sales</a>

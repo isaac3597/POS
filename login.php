@@ -32,11 +32,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in | Simple POS</title><link rel="stylesheet" href="style.css">
+<title>Sign in | Pamoja Supermarket</title><link rel="stylesheet" href="style.css">
 </head>
 <body class="auth-page">
 <main class="auth-card">
-    <a class="brand auth-brand" href="login.php">Simple<span>POS</span></a>
+    <a class="brand auth-brand" href="login.php">Pamoja<span> Supermarket</span></a>
     <p class="eyebrow">SECURE ACCESS</p>
     <h1>Welcome back</h1>
     <p class="muted">Sign in using your administrator or cashier account.</p>

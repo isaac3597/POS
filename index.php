@@ -14,12 +14,12 @@ $lowStock = $pdo->query("SELECT COUNT(*) FROM products WHERE stock <= 5")->fetch
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simple POS | Dashboard</title>
+<title>Pamoja Supermarket | Dashboard</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-    <a class="brand" href="index.php">Simple<span>POS</span></a>
+    <a class="brand" href="index.php">Pamoja<span> Supermarket</span></a>
     <nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
