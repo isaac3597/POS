@@ -19,7 +19,7 @@ $lowStock = $pdo->query("SELECT COUNT(*) FROM products WHERE stock <= 5")->fetch
 </head>
 <body>
 <header class="topbar">
-    <a class="brand" href="index.php">Pamoja<span> Supermarket</span></a>
+    <a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a>
     <nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><a href="restock.php">Restock</a><?php endif; ?>

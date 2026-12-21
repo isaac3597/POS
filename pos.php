@@ -5,7 +5,7 @@ require_role(['admin', 'cashier']);
 $products = $pdo->query('SELECT id, name, sku, price, stock FROM products WHERE stock > 0 ORDER BY name')->fetchAll();
 ?>
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Sale | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="topbar"><a class="brand" href="index.php">Pamoja<span> Supermarket</span></a><nav>
+<header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
         <a href="pos.php">New sale</a><a href="sales.php">Sales</a>

@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="auth-page">
 <main class="auth-card">
-    <a class="brand auth-brand" href="login.php">Pamoja<span> Supermarket</span></a>
+    <a class="brand auth-brand" href="login.php" aria-label="Pamoja Supermarket"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a>
     <p class="eyebrow">SECURE ACCESS</p>
     <h1>Welcome back</h1>
     <p class="muted">Sign in using your administrator or cashier account.</p>

@@ -76,3 +76,12 @@
 .products-table button{white-space:nowrap;padding:10px 12px}
 @media(max-width:950px){.product-form-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.product-form-prices{grid-template-columns:1fr}}
+
+/* Pamoja Supermarket brand logo */
+.brand{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0}
+.brand img{display:block;width:auto;height:48px;max-width:112px;object-fit:contain}
+.auth-brand{margin-bottom:22px}
+.auth-brand img{height:112px;max-width:100%;width:auto}
+.receipt-logo{display:block;width:145px;max-width:75%;height:auto;margin:0 auto 5px;object-fit:contain}
+@media(max-width:600px){.brand img{height:44px;max-width:100px}}
+@media print{.receipt-logo{width:34mm;max-width:100%;filter:grayscale(1)}}

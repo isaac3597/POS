@@ -42,7 +42,7 @@ $history = $pdo->query('SELECT sm.created_at, p.name, p.sku, sm.quantity, sm.uni
 ?>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restock products | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="topbar"><a class="brand" href="index.php">Pamoja<span> Supermarket</span></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a class="active" href="restock.php">Restock</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin</span><a href="logout.php">Sign out</a></nav></header>
+<header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a class="active" href="restock.php">Restock</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin</span><a href="logout.php">Sign out</a></nav></header>
 <main class="container">
 <section class="welcome"><div><p class="eyebrow">INVENTORY MANAGEMENT</p><h1>Restock products</h1><p class="muted">Record new stock received from suppliers. Stock quantity will increase automatically.</p></div></section>
 <?php if ($message): ?><div class="notice success"><?= $message ?></div><?php endif; ?>

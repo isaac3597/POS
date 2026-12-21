@@ -59,7 +59,7 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock FROM pro
 </head>
 <body>
 <header class="topbar">
-    <a class="brand" href="index.php">Pamoja<span> Supermarket</span></a>
+    <a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a>
     <nav>
         <a href="index.php">Dashboard</a>
         <a class="active" href="products.php">Products</a>
