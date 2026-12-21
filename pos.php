@@ -1,0 +1,14 @@
+<?php
+require_once 'config.php';
+$products = $pdo->query('SELECT id, name, sku, price, stock FROM products WHERE stock > 0 ORDER BY name')->fetchAll();
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Sale | Simple POS</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><a class="brand" href="index.php">Simple<span>POS</span></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="sales.php">Sales</a></nav></header>
+<main class="container"><section class="welcome"><div><p class="eyebrow">CHECKOUT</p><h1>New sale</h1><p class="muted">Select products, enter quantities and complete payment.</p></div><a class="button secondary" href="products.php">Manage products</a></section>
+<?php if (!$products): ?><section class="panel"><p>No products with stock are available. <a href="products.php">Add products</a> first.</p></section><?php else: ?>
+<section class="pos-layout"><div class="panel"><h2>Available products</h2><input id="search" class="search" placeholder="Search product or SKU..." aria-label="Search products"><div class="product-grid" id="product-grid">
+<?php foreach ($products as $p): ?><button type="button" class="product-tile" data-id="<?= (int)$p['id'] ?>" data-name="<?= htmlspecialchars($p['name'], ENT_QUOTES) ?>" data-price="<?= htmlspecialchars($p['price']) ?>" data-stock="<?= (int)$p['stock'] ?>" data-search="<?= htmlspecialchars(strtolower($p['name'].' '.$p['sku']), ENT_QUOTES) ?>"><strong><?= htmlspecialchars($p['name']) ?></strong><span>KSh <?= number_format((float)$p['price'],2) ?></span><small><?= (int)$p['stock'] ?> in stock · <?= htmlspecialchars($p['sku']) ?></small></button><?php endforeach; ?>
+</div></div>
+<div class="panel cart-panel"><h2>Current cart</h2><div id="cart-items" class="cart-items"><p class="muted">Choose a product to add it to the cart.</p></div><div class="total-row"><span>Total</span><strong id="cart-total">KSh 0.00</strong></div>
+<form method="post" action="checkout.php" id="checkout-form"><input type="hidden" name="cart" id="cart-data"><label>Amount paid (KSh)<input type="number" name="amount_paid" id="amount-paid" min="0" step="0.01" required></label><label>Payment method<select name="payment_method"><option>Cash</option><option>M-Pesa</option><option>Card</option></select></label><button class="button full" type="submit" id="checkout-button" disabled>Complete sale</button></form>
+</div></section><?php endif; ?></main><script src="pos.js"></script></body></html>

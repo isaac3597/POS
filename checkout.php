@@ -1,0 +1,48 @@
+<?php
+require_once 'config.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: pos.php'); exit;
+}
+$cart = json_decode($_POST['cart'] ?? '[]', true);
+$amountPaid = filter_var($_POST['amount_paid'] ?? null, FILTER_VALIDATE_FLOAT);
+$paymentMethod = $_POST['payment_method'] ?? 'Cash';
+$allowedMethods = ['Cash', 'M-Pesa', 'Card'];
+
+if (!is_array($cart) || !$cart || $amountPaid === false || $amountPaid < 0 || !in_array($paymentMethod, $allowedMethods, true)) {
+    exit('Invalid checkout information. <a href="pos.php">Return to POS</a>');
+}
+try {
+    $pdo->beginTransaction();
+    $items = [];
+    $total = 0.0;
+    $getProduct = $pdo->prepare('SELECT id, name, price, stock FROM products WHERE id = ? FOR UPDATE');
+    foreach ($cart as $entry) {
+        $id = filter_var($entry['id'] ?? null, FILTER_VALIDATE_INT);
+        $quantity = filter_var($entry['quantity'] ?? null, FILTER_VALIDATE_INT);
+        if (!$id || !$quantity || $quantity < 1) throw new RuntimeException('Invalid product or quantity.');
+        $getProduct->execute([$id]);
+        $product = $getProduct->fetch();
+        if (!$product || $product['stock'] < $quantity) throw new RuntimeException('Insufficient stock for one or more products.');
+        $lineTotal = (float)$product['price'] * $quantity;
+        $total += $lineTotal;
+        $items[] = ['id'=>$id, 'name'=>$product['name'], 'price'=>(float)$product['price'], 'quantity'=>$quantity, 'line_total'=>$lineTotal];
+    }
+    if ($amountPaid < $total) throw new RuntimeException('Amount paid is less than the sale total.');
+    $change = $amountPaid - $total;
+    $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method) VALUES (?, ?, ?, ?)');
+    $insertSale->execute([$total, $amountPaid, $change, $paymentMethod]);
+    $saleId = (int)$pdo->lastInsertId();
+    $insertItem = $pdo->prepare('INSERT INTO sale_items (sale_id, product_id, product_name, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
+    $updateStock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');
+    foreach ($items as $item) {
+        $insertItem->execute([$saleId, $item['id'], $item['name'], $item['quantity'], $item['price'], $item['line_total']]);
+        $updateStock->execute([$item['quantity'], $item['id']]);
+    }
+    $pdo->commit();
+    header('Location: receipt.php?id=' . $saleId); exit;
+} catch (Throwable $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    $error = $e->getMessage();
+}
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout error</title><link rel="stylesheet" href="style.css"></head><body><main class="container narrow"><section class="panel"><h1>Sale could not be completed</h1><p><?= htmlspecialchars($error ?? 'An unexpected error occurred.') ?></p><a class="button" href="pos.php">Return to POS</a></section></main></body></html>
