@@ -106,3 +106,7 @@ INSERT INTO products (name, sku, price, stock) VALUES
 
 -- Prices are starter/demo estimates only. Update them to match your supplier
 -- invoices and actual shelf prices before using the system for real sales.
+
+-- Populate indicative buying prices for demo products (80% of selling price).
+-- Replace these estimates with actual supplier costs before relying on profit reports.
+UPDATE products SET cost_price = ROUND(price * 0.80, 2) WHERE cost_price = 0 AND price > 0;

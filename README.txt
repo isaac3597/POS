@@ -76,3 +76,13 @@ PROFIT & LOSS ANALYTICS
 4. New sales save the product purchase cost at the time of sale for gross profit calculations.
 5. Record rent, electricity, transport and other operating expenses in the report to calculate net profit/loss.
 Note: older sales do not have a saved purchase cost, so historical cost of goods sold and profit will be understated until reliable costs are entered for those sale items.
+
+PRODUCT BUYING AND SELLING PRICES
+1. Import analytics_setup.sql if you have not already done so. This adds the products.cost_price column used for buying prices.
+2. Sign in as administrator and open Products.
+3. When adding a product, enter its Buying price (what the supermarket pays) and Selling price (what the customer pays), in KSh.
+4. To change prices for an existing product, edit the values in the product list and click Save on that row.
+5. Cashiers use the selling price at checkout. Profit & Loss uses the buying price saved with each new sale.
+
+BUYING PRICE FOR EXISTING DEMO PRODUCTS
+The analytics_setup.sql migration now fills zero buying prices for existing products using an indicative estimate of 80% of the selling price. This is only a demonstration estimate, not a verified supplier cost. Update each product in Products using the actual supplier invoice price before using Profit & Loss figures for business decisions. The seed_100_kenyan_products.sql file also applies the same estimate after inserting demo products.

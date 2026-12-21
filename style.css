@@ -67,3 +67,12 @@
 
 /* Profit and loss report */
 .filter-form,.expense-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}.analytics-stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.stat small{display:block;color:#778397;margin-top:6px}.profit-stat{border-color:#bbf7d0}.loss-stat{border-color:#fecaca}.small-note{font-size:12px;margin-top:12px}@media(max-width:650px){.filter-form,.expense-form{grid-template-columns:1fr}}
+
+/* Product price management */
+.product-form-prices{grid-template-columns:2fr 1.2fr 1fr 1fr .8fr auto}
+.products-table input{min-width:115px;margin-top:0;padding:9px 10px}
+.products-table td:first-child input{min-width:170px}
+.products-table td:nth-child(2) input{min-width:115px}
+.products-table button{white-space:nowrap;padding:10px 12px}
+@media(max-width:950px){.product-form-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.product-form-prices{grid-template-columns:1fr}}
