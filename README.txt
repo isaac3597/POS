@@ -86,3 +86,15 @@ PRODUCT BUYING AND SELLING PRICES
 
 BUYING PRICE FOR EXISTING DEMO PRODUCTS
 The analytics_setup.sql migration now fills zero buying prices for existing products using an indicative estimate of 80% of the selling price. This is only a demonstration estimate, not a verified supplier cost. Update each product in Products using the actual supplier invoice price before using Profit & Loss figures for business decisions. The seed_100_kenyan_products.sql file also applies the same estimate after inserting demo products.
+
+ADMIN DASHBOARD ENHANCEMENTS (NEW)
+1. Import admin_features_setup.sql in phpMyAdmin after database.sql, auth_setup.sql and analytics_setup.sql.
+2. Sign in as administrator and open Dashboard for the 7-day sales graph, today's performance, stock alerts, expiry alerts and cashier sales summary.
+3. Open Suppliers to register suppliers.
+4. Open Purchase orders to create a purchase order for a product. When the delivery arrives, click Receive stock. This increases stock, updates the product buying price, records the restock and creates an expiry batch when an expiry date was entered.
+5. Open Expiry alerts to review expired and soon-to-expire batches. Expiry tracking starts with batches received through purchase orders; existing stock without batch records will not show expiry dates.
+6. Open Cashier shifts. Cashiers start a shift with opening float and close it with the physical cash counted. The system compares this with opening cash plus cash sales recorded against that shift. Sales made while a shift is open are linked to it. Cashiers may continue selling without an open shift, but those sales will not be included in shift reconciliation.
+7. The purchase order screen currently records one product line per order. Expand it to multi-line orders if needed.
+8. Dashboard low-stock alert threshold is currently 5 units or fewer; adjust the SQL condition in index.php to change it.
+
+IMPORTANT: Run the setup SQL before opening the new pages. Back up your database first. This is still a starter POS system; verify inventory batches, cash counts and supplier invoices as part of normal store controls.

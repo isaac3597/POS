@@ -31,14 +31,28 @@ try {
     }
     if ($amountPaid < $total) throw new RuntimeException('Amount paid is less than the sale total.');
     $change = $amountPaid - $total;
-    $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method, cashier_id) VALUES (?, ?, ?, ?, ?)');
-    $insertSale->execute([$total, $amountPaid, $change, $paymentMethod, $_SESSION['user_id']]);
+    $shiftQ = $pdo->prepare("SELECT id FROM cashier_shifts WHERE cashier_id=? AND status='Open' ORDER BY id DESC LIMIT 1");
+    $shiftQ->execute([$_SESSION['user_id']]);
+    $openShift = $shiftQ->fetchColumn();
+    $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method, cashier_id, shift_id) VALUES (?, ?, ?, ?, ?, ?)');
+    $insertSale->execute([$total, $amountPaid, $change, $paymentMethod, $_SESSION['user_id'], $openShift ?: null]);
     $saleId = (int)$pdo->lastInsertId();
     $insertItem = $pdo->prepare('INSERT INTO sale_items (sale_id, product_id, product_name, quantity, unit_price, unit_cost, line_total) VALUES (?, ?, ?, ?, ?, ?, ?)');
     $updateStock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');
     foreach ($items as $item) {
         $insertItem->execute([$saleId, $item['id'], $item['name'], $item['quantity'], $item['price'], $item['cost'], $item['line_total']]);
         $updateStock->execute([$item['quantity'], $item['id']]);
+        // Reduce recorded expiry batches in FIFO order; products without batch records remain sellable.
+        $batchQ = $pdo->prepare('SELECT id, quantity_remaining FROM product_batches WHERE product_id=? AND quantity_remaining>0 ORDER BY (expiry_date IS NULL), expiry_date, id FOR UPDATE');
+        $batchQ->execute([$item['id']]);
+        $remaining = (int)$item['quantity'];
+        $batchUpdate = $pdo->prepare('UPDATE product_batches SET quantity_remaining=quantity_remaining-? WHERE id=?');
+        foreach ($batchQ->fetchAll() as $batch) {
+            if ($remaining <= 0) break;
+            $take = min($remaining, (int)$batch['quantity_remaining']);
+            $batchUpdate->execute([$take, $batch['id']]);
+            $remaining -= $take;
+        }
     }
     $pdo->commit();
     header('Location: receipt.php?id=' . $saleId); exit;
