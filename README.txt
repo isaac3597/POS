@@ -1,4 +1,4 @@
-SIMPLE PHP + MYSQL POINT OF SALE (POS)
+SIMPLE PHP + MYSQL POINT OF SALE (POS) By Isaac Chebii
 
 FEATURES
 - Product catalogue and stock quantities
