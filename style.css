@@ -64,3 +64,6 @@
  .receipt-items th,.receipt-items td{padding:3px 1px}
  .receipt-actions{display:none!important}
 }
+
+/* Profit and loss report */
+.filter-form,.expense-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}.analytics-stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.stat small{display:block;color:#778397;margin-top:6px}.profit-stat{border-color:#bbf7d0}.loss-stat{border-color:#fecaca}.small-note{font-size:12px;margin-top:12px}@media(max-width:650px){.filter-form,.expense-form{grid-template-columns:1fr}}

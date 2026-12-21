@@ -67,3 +67,12 @@ SECURITY NOTE
 This is a learning/demo login implementation. Before production use, add CSRF protection
 to all forms, password reset/change workflow, account lockout/rate limiting, audit logs,
 HTTPS, database backups and a secure deployment configuration.
+
+
+PROFIT & LOSS ANALYTICS
+1. Import analytics_setup.sql in phpMyAdmin after database.sql and auth_setup.sql.
+2. Sign in as administrator and select Profit & Loss in the navigation.
+3. Set each product's actual purchase cost in the products table (cost_price).
+4. New sales save the product purchase cost at the time of sale for gross profit calculations.
+5. Record rent, electricity, transport and other operating expenses in the report to calculate net profit/loss.
+Note: older sales do not have a saved purchase cost, so historical cost of goods sold and profit will be understated until reliable costs are entered for those sale items.

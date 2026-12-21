@@ -17,7 +17,7 @@ try {
     $pdo->beginTransaction();
     $items = [];
     $total = 0.0;
-    $getProduct = $pdo->prepare('SELECT id, name, price, stock FROM products WHERE id = ? FOR UPDATE');
+    $getProduct = $pdo->prepare('SELECT id, name, price, cost_price, stock FROM products WHERE id = ? FOR UPDATE');
     foreach ($cart as $entry) {
         $id = filter_var($entry['id'] ?? null, FILTER_VALIDATE_INT);
         $quantity = filter_var($entry['quantity'] ?? null, FILTER_VALIDATE_INT);
@@ -27,17 +27,17 @@ try {
         if (!$product || $product['stock'] < $quantity) throw new RuntimeException('Insufficient stock for one or more products.');
         $lineTotal = (float)$product['price'] * $quantity;
         $total += $lineTotal;
-        $items[] = ['id'=>$id, 'name'=>$product['name'], 'price'=>(float)$product['price'], 'quantity'=>$quantity, 'line_total'=>$lineTotal];
+        $items[] = ['id'=>$id, 'name'=>$product['name'], 'price'=>(float)$product['price'], 'cost'=>(float)$product['cost_price'], 'quantity'=>$quantity, 'line_total'=>$lineTotal];
     }
     if ($amountPaid < $total) throw new RuntimeException('Amount paid is less than the sale total.');
     $change = $amountPaid - $total;
     $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method, cashier_id) VALUES (?, ?, ?, ?, ?)');
     $insertSale->execute([$total, $amountPaid, $change, $paymentMethod, $_SESSION['user_id']]);
     $saleId = (int)$pdo->lastInsertId();
-    $insertItem = $pdo->prepare('INSERT INTO sale_items (sale_id, product_id, product_name, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
+    $insertItem = $pdo->prepare('INSERT INTO sale_items (sale_id, product_id, product_name, quantity, unit_price, unit_cost, line_total) VALUES (?, ?, ?, ?, ?, ?, ?)');
     $updateStock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');
     foreach ($items as $item) {
-        $insertItem->execute([$saleId, $item['id'], $item['name'], $item['quantity'], $item['price'], $item['line_total']]);
+        $insertItem->execute([$saleId, $item['id'], $item['name'], $item['quantity'], $item['price'], $item['cost'], $item['line_total']]);
         $updateStock->execute([$item['quantity'], $item['id']]);
     }
     $pdo->commit();

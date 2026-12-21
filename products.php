@@ -28,7 +28,7 @@ $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
         <a href="pos.php">New sale</a><a href="sales.php">Sales</a>
-        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="users.php">Staff accounts</a><?php endif; ?>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><?php endif; ?>
         <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · <?= htmlspecialchars(ucfirst($_SESSION['role'] ?? '')) ?></span>
         <a href="logout.php">Sign out</a>
     </nav></header>

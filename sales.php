@@ -8,7 +8,7 @@ $sales = $pdo->query('SELECT s.id, s.total, s.amount_paid, s.change_due, s.payme
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
         <a href="pos.php">New sale</a><a href="sales.php">Sales</a>
-        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="users.php">Staff accounts</a><?php endif; ?>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><?php endif; ?>
         <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · <?= htmlspecialchars(ucfirst($_SESSION['role'] ?? '')) ?></span>
         <a href="logout.php">Sign out</a>
     </nav></header><main class="container"><section class="welcome"><div><p class="eyebrow">TRANSACTIONS</p><h1>Sales history</h1><p class="muted">Review completed transactions and open receipts.</p></div><a class="button" href="pos.php">＋ New sale</a></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Date</th><th>Payment</th><th>Cashier</th><th class="right">Total</th><th></th></tr></thead><tbody><?php if (!$sales): ?><tr><td colspan="6">No sales recorded.</td></tr><?php endif; ?><?php foreach ($sales as $sale): ?><tr><td>#<?= (int)$sale['id'] ?></td><td><?= htmlspecialchars($sale['created_at']) ?></td><td><?= htmlspecialchars($sale['payment_method']) ?></td><td><?= htmlspecialchars($sale['cashier_name'] ?? '—') ?></td><td class="right">KSh <?= number_format((float)$sale['total'],2) ?></td><td><a href="receipt.php?id=<?= (int)$sale['id'] ?>">Receipt</a></td></tr><?php endforeach; ?></tbody></table></div></section></main></body></html>
