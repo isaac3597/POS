@@ -1,5 +1,7 @@
 <?php
 require_once 'config.php';
+require_once 'auth.php';
+require_role(['admin']);
 $message = '';
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -22,7 +24,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
 ?>
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products | Simple POS</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="topbar"><a class="brand" href="index.php">Simple<span>POS</span></a><nav><a href="index.php">Dashboard</a><a class="active" href="products.php">Products</a><a href="sales.php">Sales</a></nav></header>
+<header class="topbar"><a class="brand" href="index.php">Simple<span>POS</span></a><nav>
+        <a href="index.php">Dashboard</a>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
+        <a href="pos.php">New sale</a><a href="sales.php">Sales</a>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="users.php">Staff accounts</a><?php endif; ?>
+        <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · <?= htmlspecialchars(ucfirst($_SESSION['role'] ?? '')) ?></span>
+        <a href="logout.php">Sign out</a>
+    </nav></header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">INVENTORY</p><h1>Products</h1><p class="muted">Add products and maintain stock levels.</p></div><a class="button secondary" href="pos.php">Open POS</a></section>
 <?php if ($message): ?><div class="notice success"><?= htmlspecialchars($message) ?></div><?php endif; ?><?php if ($error): ?><div class="notice error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 <section class="panel"><h2>Add product</h2><form method="post" class="product-form"><label>Product name<input name="name" required maxlength="150"></label><label>SKU / Code<input name="sku" required maxlength="60"></label><label>Price (KSh)<input name="price" type="number" min="0" step="0.01" required></label><label>Opening stock<input name="stock" type="number" min="0" step="1" required></label><button class="button" type="submit">Add product</button></form></section>

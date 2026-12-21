@@ -1,5 +1,7 @@
 <?php
 require_once 'config.php';
+require_once 'auth.php';
+require_role(['admin', 'cashier']);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: pos.php'); exit;
 }
@@ -29,8 +31,8 @@ try {
     }
     if ($amountPaid < $total) throw new RuntimeException('Amount paid is less than the sale total.');
     $change = $amountPaid - $total;
-    $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method) VALUES (?, ?, ?, ?)');
-    $insertSale->execute([$total, $amountPaid, $change, $paymentMethod]);
+    $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method, cashier_id) VALUES (?, ?, ?, ?, ?)');
+    $insertSale->execute([$total, $amountPaid, $change, $paymentMethod, $_SESSION['user_id']]);
     $saleId = (int)$pdo->lastInsertId();
     $insertItem = $pdo->prepare('INSERT INTO sale_items (sale_id, product_id, product_name, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
     $updateStock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');

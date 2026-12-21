@@ -1,5 +1,7 @@
 <?php
 require_once 'config.php';
+require_once 'auth.php';
+require_login();
 
 $products = $pdo->query("SELECT id, name, sku, price, stock FROM products ORDER BY name")->fetchAll();
 $recentSales = $pdo->query("SELECT id, total, payment_method, created_at FROM sales ORDER BY id DESC LIMIT 8")->fetchAll();
@@ -18,7 +20,14 @@ $lowStock = $pdo->query("SELECT COUNT(*) FROM products WHERE stock <= 5")->fetch
 <body>
 <header class="topbar">
     <a class="brand" href="index.php">Simple<span>POS</span></a>
-    <nav><a class="active" href="index.php">Dashboard</a><a href="products.php">Products</a><a href="sales.php">Sales</a></nav>
+    <nav>
+        <a href="index.php">Dashboard</a>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
+        <a href="pos.php">New sale</a><a href="sales.php">Sales</a>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="users.php">Staff accounts</a><?php endif; ?>
+        <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · <?= htmlspecialchars(ucfirst($_SESSION['role'] ?? '')) ?></span>
+        <a href="logout.php">Sign out</a>
+    </nav>
 </header>
 <main class="container">
     <section class="welcome">

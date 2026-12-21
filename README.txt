@@ -1,4 +1,4 @@
-SIMPLE PHP + MYSQL POINT OF SALE (POS) By Isaac Chebii
+SIMPLE PHP + MYSQL POINT OF SALE (POS)
 
 FEATURES
 - Product catalogue and stock quantities
@@ -35,9 +35,35 @@ HOW TO USE
 
 IMPORTANT LIMITATIONS
 - This is a learning/demo POS starter, not a production-ready retail system.
-- No login, user roles, audit log, tax configuration, refunds, discounts,
-  barcode scanner integration, or real M-Pesa payment API is included.
+- No audit log, tax configuration, refunds, discounts, barcode scanner integration,
+  or real M-Pesa payment API is included. Administrator/cashier login is provided below.
 - Selecting M-Pesa only records the payment method; it does not initiate
   or verify an STK Push/payment.
 - Before real business use, add authentication, CSRF protection, backups,
   permissions, HTTPS, transaction/audit controls and proper deployment security.
+
+
+OPTIONAL: ADD 100 KENYAN SAMPLE PRODUCTS
+After importing database.sql, import seed_100_kenyan_products.sql in phpMyAdmin.
+These use indicative KSh prices and 25 units opening stock per product.
+
+
+ADMINISTRATOR AND CASHIER LOGIN
+1. Import database.sql first (if setting up a new database).
+2. Import seed_100_kenyan_products.sql if you want the sample products.
+3. Import auth_setup.sql to create the users table, cashier link and demo accounts.
+4. Open the site. You will be redirected to login.php.
+5. Demo administrator: username admin / password Admin@123
+6. Demo cashier: username cashier / password Cashier@123
+7. Sign in as admin and open Staff accounts to create accounts for your team.
+8. Change the demo passwords immediately. Do not use the demo passwords in a live shop.
+
+PERMISSIONS
+- Administrator: dashboard, products, POS, sales and staff account creation.
+- Cashier: dashboard, POS, sales history and receipt printing.
+- Cashiers cannot access product management or staff account administration.
+
+SECURITY NOTE
+This is a learning/demo login implementation. Before production use, add CSRF protection
+to all forms, password reset/change workflow, account lockout/rate limiting, audit logs,
+HTTPS, database backups and a secure deployment configuration.
