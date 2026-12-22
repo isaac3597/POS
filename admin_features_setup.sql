@@ -1,4 +1,8 @@
 USE simple_pos;
+
+-- Optional product-level expiry date for existing/opening stock.
+SET @has_product_expiry=(SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='products' AND column_name='expiry_date');
+SET @sql=IF(@has_product_expiry=0,'ALTER TABLE products ADD COLUMN expiry_date DATE NULL','SELECT 1'); PREPARE s FROM @sql; EXECUTE s; DEALLOCATE PREPARE s;
 CREATE TABLE IF NOT EXISTS suppliers (
  id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(150) NOT NULL, contact_person VARCHAR(120) NULL,
  phone VARCHAR(40) NULL, email VARCHAR(150) NULL, address VARCHAR(255) NULL,
