@@ -53,18 +53,59 @@ function changeQuantity(id, delta) {
     if (item.quantity > item.stock) item.quantity = item.stock;
     renderCart();
 }
-document.querySelectorAll('.product-tile').forEach(button => {
-    button.addEventListener('click', () => {
-        const id = Number(button.dataset.id);
-        const existing = cart.get(id);
-        if (existing) {
-            if (existing.quantity < existing.stock) existing.quantity++;
+function addProductToCart(button) {
+    const id = Number(button.dataset.id);
+    const existing = cart.get(id);
+    if (existing) {
+        if (existing.quantity < existing.stock) {
+            existing.quantity++;
         } else {
-            cart.set(id, {id, name:button.dataset.name, price:Number(button.dataset.price), stock:Number(button.dataset.stock), quantity:1});
+            alert('Available stock limit reached for ' + button.dataset.name + '.');
         }
-        renderCart();
-    });
+    } else {
+        cart.set(id, {id, name:button.dataset.name, price:Number(button.dataset.price), stock:Number(button.dataset.stock), quantity:1});
+    }
+    renderCart();
+}
+
+document.querySelectorAll('.product-tile').forEach(button => {
+    button.addEventListener('click', () => addProductToCart(button));
 });
+
+// Barcode scanners type the code like a keyboard; manual entry uses the same field and Add product button.
+const barcodeInput = document.getElementById('barcode-input');
+const barcodeFeedback = document.getElementById('barcode-feedback');
+function addByBarcodeOrSku() {
+    const enteredCode = barcodeInput?.value.trim();
+    if (!enteredCode) {
+        barcodeFeedback.textContent = 'Scan or enter a product barcode / SKU first.';
+        barcodeFeedback.className = 'notice error';
+        barcodeInput?.focus();
+        return;
+    }
+    const code = enteredCode.toLowerCase();
+    const product = Array.from(document.querySelectorAll('.product-tile'))
+        .find(tile => (tile.dataset.sku || '').trim().toLowerCase() === code);
+
+    if (product) {
+        addProductToCart(product);
+        barcodeFeedback.textContent = 'Added: ' + product.dataset.name;
+        barcodeFeedback.className = 'notice success';
+    } else {
+        barcodeFeedback.textContent = 'No in-stock product found for code: ' + enteredCode + '. Check the SKU or use product search below.';
+        barcodeFeedback.className = 'notice error';
+    }
+    barcodeInput.value = '';
+    barcodeInput.focus();
+}
+barcodeInput?.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        addByBarcodeOrSku();
+    }
+});
+document.getElementById('add-barcode-button')?.addEventListener('click', addByBarcodeOrSku);
+
 document.getElementById('search')?.addEventListener('input', event => {
     const term = event.target.value.toLowerCase();
     document.querySelectorAll('.product-tile').forEach(tile => {
