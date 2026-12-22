@@ -6,6 +6,26 @@ require_role(['admin']);
 $message = '';
 $error = '';
 
+// Save an optional product image in the local uploads directory.
+function saveProductImage(?array $file, ?string $current = null): ?string {
+    if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return $current;
+    if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) throw new RuntimeException('The product photo could not be uploaded.');
+    if (($file['size'] ?? 0) > 3 * 1024 * 1024) throw new RuntimeException('Product photos must not exceed 3 MB.');
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']);
+    $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    if (!isset($extensions[$mime])) throw new RuntimeException('Use a JPG, PNG or WEBP image.');
+    $dir = __DIR__ . '/uploads/products';
+    if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) throw new RuntimeException('Could not create the product photo folder.');
+    $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $filename)) throw new RuntimeException('Could not save the product photo.');
+    if ($current && strpos($current, 'uploads/products/') === 0) {
+        $old = __DIR__ . '/' . $current;
+        if (is_file($old)) @unlink($old);
+    }
+    return 'uploads/products/' . $filename;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? 'add';
     $name = trim($_POST['name'] ?? '');
@@ -13,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $buyingPrice = filter_var($_POST['cost_price'] ?? null, FILTER_VALIDATE_FLOAT);
     $sellingPrice = filter_var($_POST['price'] ?? null, FILTER_VALIDATE_FLOAT);
     $expiryDate = trim($_POST['expiry_date'] ?? '');
+    $imagePath = null;
     if ($expiryDate !== '') {
         $date = DateTime::createFromFormat('Y-m-d', $expiryDate);
         if (!$date || $date->format('Y-m-d') !== $expiryDate) { $expiryDate = false; }
@@ -29,11 +50,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Invalid product selected.';
         } else {
             try {
-                $stmt = $pdo->prepare('UPDATE products SET name = ?, sku = ?, cost_price = ?, price = ?, expiry_date = ? WHERE id = ?');
-                $stmt->execute([$name, $sku, $buyingPrice, $sellingPrice, $expiryDate, $id]);
-                $message = 'Product, prices and expiry date updated successfully.';
-            } catch (PDOException $e) {
-                $error = 'Could not update product. Confirm that the SKU is unique.';
+                $existingQ = $pdo->prepare('SELECT image_path FROM products WHERE id = ?');
+                $existingQ->execute([$id]);
+                $existing = $existingQ->fetch();
+                if (!$existing) throw new RuntimeException('Product not found.');
+                $imagePath = saveProductImage($_FILES['product_image'] ?? null, $existing['image_path'] ?? null);
+                $stmt = $pdo->prepare('UPDATE products SET name = ?, sku = ?, cost_price = ?, price = ?, expiry_date = ?, image_path = ? WHERE id = ?');
+                $stmt->execute([$name, $sku, $buyingPrice, $sellingPrice, $expiryDate, $imagePath, $id]);
+                $message = 'Product details and photo updated successfully.';
+            } catch (Throwable $e) {
+                $error = $e instanceof RuntimeException ? $e->getMessage() : 'Could not update product. Confirm that the SKU is unique.';
             }
         }
     } else {
@@ -42,17 +68,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Enter a valid opening stock quantity.';
         } else {
             try {
-                $stmt = $pdo->prepare('INSERT INTO products (name, sku, cost_price, price, stock, expiry_date) VALUES (?, ?, ?, ?, ?, ?)');
-                $stmt->execute([$name, $sku, $buyingPrice, $sellingPrice, $stock, $expiryDate]);
-                $message = 'Product added successfully with buying, selling prices and expiry date.';
-            } catch (PDOException $e) {
-                $error = 'Could not add product. Confirm that the SKU is unique.';
+                $imagePath = saveProductImage($_FILES['product_image'] ?? null);
+                $stmt = $pdo->prepare('INSERT INTO products (name, sku, cost_price, price, stock, expiry_date, image_path) VALUES (?, ?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$name, $sku, $buyingPrice, $sellingPrice, $stock, $expiryDate, $imagePath]);
+                $message = 'Product added successfully with its details and photo.';
+            } catch (Throwable $e) {
+                $error = $e instanceof RuntimeException ? $e->getMessage() : 'Could not add product. Confirm that the SKU is unique.';
             }
         }
     }
 }
 
-$products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_date FROM products ORDER BY name ASC')->fetchAll(PDO::FETCH_ASSOC);
+$products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_date, image_path FROM products ORDER BY name ASC')->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -93,7 +120,7 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_
 
     <section class="panel">
         <h2>Add new product</h2>
-        <form method="post" class="product-form product-form-prices">
+        <form method="post" enctype="multipart/form-data" class="product-form product-form-prices">
             <input type="hidden" name="action" value="add">
             <label>Product name<input name="name" required maxlength="150" placeholder="e.g. Maize Flour 2kg"></label>
             <label>SKU / Code<input name="sku" required maxlength="60" placeholder="e.g. SKU101"></label>
@@ -101,17 +128,19 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_
             <label>Selling price (KSh)<input name="price" type="number" min="0" step="0.01" required placeholder="0.00"></label>
             <label>Opening stock<input name="stock" type="number" min="0" step="1" required placeholder="0"></label>
             <label>Expiry date (optional)<input name="expiry_date" type="date"></label>
+            <label>Product photo (JPG, PNG or WEBP)<input name="product_image" type="file" accept="image/jpeg,image/png,image/webp"></label>
             <button class="button" type="submit">Add product</button>
         </form>
     </section>
 
     <section class="panel">
         <h2>Product list</h2>
-        <p class="muted">Edit product details, prices and expiry dates directly below, then select Save changes. Leave the expiry date blank if it does not apply.</p>
+        <p class="muted">Edit product details, prices, expiry dates and photos directly below, then select Save changes. Photos may be JPG, PNG or WEBP, up to 3 MB. Leave the expiry date blank if it does not apply.</p>
         <div class="table-wrap">
             <table class="products-table">
                 <thead>
                     <tr>
+                        <th>Photo</th>
                         <th>Product name</th>
                         <th>SKU / Code</th>
                         <th>Buying price (KSh)</th>
@@ -124,10 +153,11 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_
                 <tbody>
                 <?php foreach ($products as $p): ?>
                     <tr>
-                        <form id="product-<?= (int)$p['id'] ?>" method="post">
+                        <form id="product-<?= (int)$p['id'] ?>" method="post" enctype="multipart/form-data">
                             <input type="hidden" name="action" value="update">
                             <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
                         </form>
+                        <td class="product-photo-cell"><?php if (!empty($p['image_path']) && is_file(__DIR__ . '/' . $p['image_path'])): ?><img class="product-thumb" src="<?= htmlspecialchars($p['image_path']) ?>" alt="<?= htmlspecialchars($p['name']) ?> photo"><?php else: ?><span class="photo-placeholder">No photo</span><?php endif; ?><label class="photo-upload-label">Change photo<input form="product-<?= (int)$p['id'] ?>" type="file" name="product_image" accept="image/jpeg,image/png,image/webp"></label></td>
                         <td><input form="product-<?= (int)$p['id'] ?>" aria-label="Product name" name="name" value="<?= htmlspecialchars($p['name']) ?>" required maxlength="150"></td>
                         <td><input form="product-<?= (int)$p['id'] ?>" aria-label="SKU or code" name="sku" value="<?= htmlspecialchars($p['sku']) ?>" required maxlength="60"></td>
                         <td><input form="product-<?= (int)$p['id'] ?>" aria-label="Buying price in KSh" name="cost_price" type="number" min="0" step="0.01" value="<?= htmlspecialchars((string)$p['cost_price']) ?>" required></td>
@@ -137,7 +167,7 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_
                         <td><button class="button" form="product-<?= (int)$p['id'] ?>" type="submit">Save changes</button></td>
                     </tr>
                 <?php endforeach; ?>
-                <?php if (!$products): ?><tr><td colspan="7">No products have been added yet.</td></tr><?php endif; ?>
+                <?php if (!$products): ?><tr><td colspan="8">No products have been added yet.</td></tr><?php endif; ?>
                 </tbody>
             </table>
         </div>

@@ -98,3 +98,10 @@ ADMIN DASHBOARD ENHANCEMENTS (NEW)
 8. Dashboard low-stock alert threshold is currently 5 units or fewer; adjust the SQL condition in index.php to change it.
 
 IMPORTANT: Run the setup SQL before opening the new pages. Back up your database first. This is still a starter POS system; verify inventory batches, cash counts and supplier invoices as part of normal store controls.
+
+PRODUCT PHOTOS
+1. In phpMyAdmin, select the existing simple_pos database and import product_photos_setup.sql.
+2. Ensure the php_mysql_pos/uploads/products folder is writable by Apache/PHP.
+3. Sign in as administrator and open Products.
+4. Select a JPG, PNG or WEBP photo (maximum 3 MB) when adding a product, or use Change photo on an existing product and click Save changes.
+5. Product photos appear in the product list and on the New Sale product tiles.
