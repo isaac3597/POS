@@ -13,6 +13,17 @@ $allowedMethods = ['Cash', 'M-Pesa', 'Card'];
 if (!is_array($cart) || !$cart || $amountPaid === false || $amountPaid < 0 || !in_array($paymentMethod, $allowedMethods, true)) {
     exit('Invalid checkout information. <a href="pos.php">Return to POS</a>');
 }
+// Cashiers must have an open shift. Enforce this on the server as well as the POS screen.
+$openShift = null;
+if (($_SESSION['role'] ?? '') === 'cashier') {
+    $shiftQ = $pdo->prepare("SELECT id FROM cashier_shifts WHERE cashier_id=? AND status='Open' ORDER BY id DESC LIMIT 1");
+    $shiftQ->execute([$_SESSION['user_id']]);
+    $openShift = $shiftQ->fetchColumn();
+    if (!$openShift) {
+        header('Location: shifts.php?required=1');
+        exit;
+    }
+}
 try {
     $pdo->beginTransaction();
     $items = [];
@@ -31,9 +42,11 @@ try {
     }
     if ($amountPaid < $total) throw new RuntimeException('Amount paid is less than the sale total.');
     $change = $amountPaid - $total;
-    $shiftQ = $pdo->prepare("SELECT id FROM cashier_shifts WHERE cashier_id=? AND status='Open' ORDER BY id DESC LIMIT 1");
-    $shiftQ->execute([$_SESSION['user_id']]);
-    $openShift = $shiftQ->fetchColumn();
+    if (($_SESSION['role'] ?? '') !== 'cashier') {
+        $shiftQ = $pdo->prepare("SELECT id FROM cashier_shifts WHERE cashier_id=? AND status='Open' ORDER BY id DESC LIMIT 1");
+        $shiftQ->execute([$_SESSION['user_id']]);
+        $openShift = $shiftQ->fetchColumn() ?: null;
+    }
     $insertSale = $pdo->prepare('INSERT INTO sales (total, amount_paid, change_due, payment_method, cashier_id, shift_id) VALUES (?, ?, ?, ?, ?, ?)');
     $insertSale->execute([$total, $amountPaid, $change, $paymentMethod, $_SESSION['user_id'], $openShift ?: null]);
     $saleId = (int)$pdo->lastInsertId();

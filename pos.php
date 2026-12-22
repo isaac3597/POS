@@ -2,19 +2,28 @@
 require_once 'config.php';
 require_once 'auth.php';
 require_role(['admin', 'cashier']);
-$products = $pdo->query('SELECT id, name, sku, price, stock FROM products WHERE stock > 0 ORDER BY name')->fetchAll();
+$isCashier = (($_SESSION['role'] ?? '') === 'cashier');
+$openShift = null;
+if ($isCashier) {
+    $shiftQ = $pdo->prepare("SELECT id, opened_at, opening_cash FROM cashier_shifts WHERE cashier_id=? AND status='Open' ORDER BY id DESC LIMIT 1");
+    $shiftQ->execute([$_SESSION['user_id']]);
+    $openShift = $shiftQ->fetch();
+}
+$products = (!$isCashier || $openShift) ? $pdo->query('SELECT id, name, sku, price, stock FROM products WHERE stock > 0 ORDER BY name')->fetchAll() : [];
 ?>
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Sale | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
 <header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
-        <a href="pos.php">New sale</a><a href="sales.php">Sales</a>
+        <a href="pos.php">New sale</a><a href="sales.php">Sales</a><?php if (($_SESSION['role'] ?? '') === 'cashier'): ?><a href="shifts.php">My shift</a><?php endif; ?>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><?php endif; ?>
         <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · <?= htmlspecialchars(ucfirst($_SESSION['role'] ?? '')) ?></span>
         <a href="logout.php">Sign out</a>
     </nav></header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">CHECKOUT</p><h1>New sale</h1><p class="muted">Select products, enter quantities and complete payment.</p></div><?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a class="button secondary" href="products.php">Manage products</a><?php endif; ?></section>
-<?php if (!$products): ?><section class="panel"><p>No products with stock are available. <a href="products.php">Add products</a> first.</p></section><?php else: ?>
+<?php if ($isCashier && !$openShift): ?>
+<section class="panel"><div class="notice error"><strong>Shift required.</strong> You must open a cashier shift before making sales.</div><p>Start your shift to access the checkout screen.</p><a class="button" href="shifts.php">Open my shift</a></section>
+<?php elseif (!$products): ?><section class="panel"><p>No products with stock are available. <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Add products</a><?php endif; ?></p></section><?php else: ?>
 <section class="pos-layout"><div class="panel"><h2>Available products</h2><input id="search" class="search" placeholder="Search product or SKU..." aria-label="Search products"><div class="product-grid" id="product-grid">
 <?php foreach ($products as $p): ?><button type="button" class="product-tile" data-id="<?= (int)$p['id'] ?>" data-name="<?= htmlspecialchars($p['name'], ENT_QUOTES) ?>" data-price="<?= htmlspecialchars($p['price']) ?>" data-stock="<?= (int)$p['stock'] ?>" data-search="<?= htmlspecialchars(strtolower($p['name'].' '.$p['sku']), ENT_QUOTES) ?>"><strong><?= htmlspecialchars($p['name']) ?></strong><span>KSh <?= number_format((float)$p['price'],2) ?></span><small><?= (int)$p['stock'] ?> in stock · <?= htmlspecialchars($p['sku']) ?></small></button><?php endforeach; ?>
 </div></div>
