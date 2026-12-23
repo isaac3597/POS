@@ -41,7 +41,7 @@ $products = $pdo->query('SELECT id, name, sku, stock, cost_price FROM products O
 $history = $pdo->query('SELECT sm.created_at, p.name, p.sku, sm.quantity, sm.unit_cost, sm.notes, u.full_name FROM stock_movements sm JOIN products p ON p.id = sm.product_id LEFT JOIN users u ON u.id = sm.recorded_by WHERE sm.movement_type = \'restock\' ORDER BY sm.created_at DESC LIMIT 50')->fetchAll();
 ?>
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restock products | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restock products | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium"></head><body>
 <header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a class="active" href="restock.php">Restock</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin</span><a href="logout.php">Sign out</a></nav></header>
 <main class="container">
 <section class="welcome"><div><p class="eyebrow">INVENTORY MANAGEMENT</p><h1>Restock products</h1><p class="muted">Record new stock received from suppliers. Stock quantity will increase automatically.</p></div></section>

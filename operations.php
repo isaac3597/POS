@@ -30,7 +30,7 @@ $logs=$pdo->query('SELECT a.*,u.full_name FROM audit_logs a LEFT JOIN users u ON
 $notices=$pdo->query('SELECT * FROM notification_outbox ORDER BY id DESC LIMIT 20')->fetchAll();
 $branches=$pdo->query('SELECT * FROM branches ORDER BY id')->fetchAll();
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operations centre | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operations centre | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium"><style>
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.feature-card{border:1px solid #e1e7ef;border-radius:12px;padding:16px;background:#fff}.feature-card h2{font-size:18px;margin:0 0 12px}.feature-card form{display:grid;gap:9px}.feature-card input,.feature-card select,.feature-card textarea{width:100%;padding:9px;border:1px solid #ccd5e0;border-radius:7px}.feature-card label{font-size:13px;font-weight:600}.wide{grid-column:1/-1}.table-wrap{overflow:auto}.small{font-size:12px;color:#657386}
 </style></head><body>
 <header class="topbar"><a class="brand" href="index.php"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket"></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a href="analytics.php">Profit &amp; Loss</a><a class="active" href="operations.php">More features</a><a href="users.php">Staff</a><a href="logout.php">Sign out</a></nav></header>

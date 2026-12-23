@@ -11,7 +11,7 @@ if ($isCashier) {
 }
 $products = (!$isCashier || $openShift) ? $pdo->query('SELECT id, name, sku, price, stock, image_path FROM products WHERE stock > 0 ORDER BY name')->fetchAll() : [];
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Sale | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Sale | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium"></head><body>
 <header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>

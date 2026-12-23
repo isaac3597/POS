@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in | Pamoja Supermarket</title><link rel="stylesheet" href="style.css">
+<title>Sign in | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium">
 </head>
 <body class="auth-page">
 <main class="auth-card">

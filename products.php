@@ -87,7 +87,7 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Products | Pamoja Supermarket</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261223-premium">
 </head>
 <body>
 <header class="topbar">

@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $users = $pdo->query('SELECT id, full_name, username, role, is_active, created_at FROM users ORDER BY id')->fetchAll();
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff accounts | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff accounts | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium"></head><body>
 <header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a class="active" href="users.php">Staff accounts</a><a href="logout.php">Sign out</a></nav></header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">ADMINISTRATION</p><h1>Staff accounts</h1><p class="muted">Create administrator and cashier login accounts.</p></div></section>
 <?php if ($message): ?><div class="notice success"><?= htmlspecialchars($message) ?></div><?php endif; ?><?php if ($error): ?><div class="notice error"><?= htmlspecialchars($error) ?></div><?php endif; ?>

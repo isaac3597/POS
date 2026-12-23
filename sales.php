@@ -4,7 +4,7 @@ require_once 'auth.php';
 require_role(['admin', 'cashier']);
 $sales = $pdo->query('SELECT s.id, s.total, s.amount_paid, s.change_due, s.payment_method, s.created_at, s.shift_id, sh.opened_at AS shift_opened_at, u.full_name AS cashier_name FROM sales s LEFT JOIN users u ON u.id = s.cashier_id LEFT JOIN cashier_shifts sh ON sh.id = s.shift_id ORDER BY s.id DESC')->fetchAll();
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sales | Pamoja Supermarket</title><link rel="stylesheet" href="style.css"></head><body><header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sales | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium"></head><body><header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
         <a href="pos.php">New sale</a><a href="sales.php">Sales</a>

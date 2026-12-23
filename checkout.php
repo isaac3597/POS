@@ -74,4 +74,4 @@ try {
     $error = $e->getMessage();
 }
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout error</title><link rel="stylesheet" href="style.css"></head><body><main class="container narrow"><section class="panel"><h1>Sale could not be completed</h1><p><?= htmlspecialchars($error ?? 'An unexpected error occurred.') ?></p><a class="button" href="pos.php">Return to POS</a></section></main></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout error</title><link rel="stylesheet" href="style.css?v=20261223-premium"></head><body><main class="container narrow"><section class="panel"><h1>Sale could not be completed</h1><p><?= htmlspecialchars($error ?? 'An unexpected error occurred.') ?></p><a class="button" href="pos.php">Return to POS</a></section></main></body></html>
