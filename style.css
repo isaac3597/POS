@@ -181,3 +181,12 @@ body{background:radial-gradient(ellipse at 85% 0%,rgba(32,185,129,.10),transpare
 @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.welcome{padding:23px}.topbar{padding-left:18px;padding-right:18px}}
 @media(max-width:600px){.container{margin-top:20px}.welcome{padding:21px 18px;border-radius:15px}.welcome h1{font-size:27px}.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-stats .stat{min-height:112px;padding:16px 14px}.dashboard-stats .stat strong{font-size:18px}.panel{padding:17px}.sales-chart{gap:5px;padding:14px 7px}.chart-col strong{font-size:8px}.chart-track{height:125px}.pos-layout{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-tile{min-height:190px}.pos-product-photo{height:100px}.auth-card{padding:28px 21px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Dashboard summary cards are real, keyboard-accessible navigation links. */
+.stat-link{display:block;color:inherit;text-decoration:none;border-radius:15px;outline-offset:4px}
+.stat-link .stat{height:100%;cursor:pointer}
+.stat-link:hover .stat{transform:translateY(-4px);border-color:#8fd8b8;box-shadow:0 16px 32px rgba(12,96,75,.13)}
+.stat-link:focus-visible{outline:3px solid #15966a}
+.stat-action{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;color:#15966a;opacity:0;transform:translateY(3px);transition:opacity .18s,transform .18s}
+.stat-link:hover .stat-action,.stat-link:focus-visible .stat-action{opacity:1;transform:translateY(0)}
+@media(max-width:600px){.stat-action{opacity:1;transform:none}}

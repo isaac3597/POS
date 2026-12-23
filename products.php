@@ -79,7 +79,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_date, image_path FROM products ORDER BY name ASC')->fetchAll(PDO::FETCH_ASSOC);
+$stockFilter = $_GET['stock'] ?? 'all';
+$productSql = 'SELECT id, name, sku, cost_price, price, stock, expiry_date, image_path FROM products';
+if ($stockFilter === 'low') $productSql .= ' WHERE stock BETWEEN 1 AND 5';
+elseif ($stockFilter === 'out') $productSql .= ' WHERE stock <= 0';
+$productSql .= ' ORDER BY name ASC';
+$products = $pdo->query($productSql)->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -109,12 +114,13 @@ $products = $pdo->query('SELECT id, name, sku, cost_price, price, stock, expiry_
     <section class="welcome">
         <div>
             <p class="eyebrow">INVENTORY MANAGEMENT</p>
-            <h1>Products</h1>
-            <p class="muted">Add products and manage their buying and selling prices.</p>
+            <h1><?= $stockFilter === 'low' ? 'Low-stock products' : ($stockFilter === 'out' ? 'Out-of-stock products' : 'Products') ?></h1>
+            <p class="muted"><?= $stockFilter === 'low' ? 'Products with between 1 and 5 units remaining.' : ($stockFilter === 'out' ? 'Products that currently have no stock.' : 'Add products and manage their buying and selling prices.') ?></p>
         </div>
         <a class="button secondary" href="pos.php">Open POS</a>
     </section>
 
+    <?php if ($stockFilter !== 'all'): ?><p><a class="text-link" href="products.php">← View all products</a></p><?php endif; ?>
     <?php if ($message): ?><div class="notice success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
     <?php if ($error): ?><div class="notice error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 
