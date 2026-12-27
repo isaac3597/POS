@@ -190,3 +190,6 @@ body{background:radial-gradient(ellipse at 85% 0%,rgba(32,185,129,.10),transpare
 .stat-action{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;color:#15966a;opacity:0;transform:translateY(3px);transition:opacity .18s,transform .18s}
 .stat-link:hover .stat-action,.stat-link:focus-visible .stat-action{opacity:1;transform:translateY(0)}
 @media(max-width:600px){.stat-action{opacity:1;transform:none}}
+
+/* Product search controls */
+.product-search-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0 18px}.product-search-form .search-field{display:flex;flex:1 1 260px;flex-direction:column;gap:7px;font-size:13px;font-weight:650;color:#334155}.product-search-form input{width:100%}.product-search-form .button{white-space:nowrap}@media(max-width:560px){.product-search-form{display:grid;grid-template-columns:1fr}.product-search-form .button{width:100%;text-align:center}}

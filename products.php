@@ -80,11 +80,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $stockFilter = $_GET['stock'] ?? 'all';
+if (!in_array($stockFilter, ['all', 'low', 'out'], true)) $stockFilter = 'all';
+$search = trim($_GET['q'] ?? '');
+$where = [];
+$params = [];
+if ($stockFilter === 'low') $where[] = 'stock BETWEEN 1 AND 5';
+elseif ($stockFilter === 'out') $where[] = 'stock <= 0';
+if ($search !== '') {
+    $where[] = '(name LIKE ? OR sku LIKE ?)';
+    $params[] = '%' . $search . '%';
+    $params[] = '%' . $search . '%';
+}
 $productSql = 'SELECT id, name, sku, cost_price, price, stock, expiry_date, image_path FROM products';
-if ($stockFilter === 'low') $productSql .= ' WHERE stock BETWEEN 1 AND 5';
-elseif ($stockFilter === 'out') $productSql .= ' WHERE stock <= 0';
+if ($where) $productSql .= ' WHERE ' . implode(' AND ', $where);
 $productSql .= ' ORDER BY name ASC';
-$products = $pdo->query($productSql)->fetchAll(PDO::FETCH_ASSOC);
+$productStmt = $pdo->prepare($productSql);
+$productStmt->execute($params);
+$products = $productStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -120,7 +132,7 @@ $products = $pdo->query($productSql)->fetchAll(PDO::FETCH_ASSOC);
         <a class="button secondary" href="pos.php">Open POS</a>
     </section>
 
-    <?php if ($stockFilter !== 'all'): ?><p><a class="text-link" href="products.php">← View all products</a></p><?php endif; ?>
+    <?php if ($stockFilter !== 'all' || $search !== ''): ?><p><a class="text-link" href="products.php">← Clear filters and view all products</a></p><?php endif; ?>
     <?php if ($message): ?><div class="notice success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
     <?php if ($error): ?><div class="notice error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 
@@ -140,7 +152,13 @@ $products = $pdo->query($productSql)->fetchAll(PDO::FETCH_ASSOC);
     </section>
 
     <section class="panel">
-        <h2>Product list</h2>
+        <div class="panel-heading"><h2>Product list <span class="muted">(<?= count($products) ?>)</span></h2></div>
+        <form method="get" class="product-search-form" role="search">
+            <?php if ($stockFilter !== 'all'): ?><input type="hidden" name="stock" value="<?= htmlspecialchars($stockFilter) ?>"><?php endif; ?>
+            <label class="search-field">Search by product name or SKU<input type="search" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="e.g. maize flour or SKU101"></label>
+            <button class="button" type="submit">Search products</button>
+            <?php if ($search !== ''): ?><a class="button secondary" href="products.php<?= $stockFilter !== 'all' ? '?stock=' . urlencode($stockFilter) : '' ?>">Clear search</a><?php endif; ?>
+        </form>
         <p class="muted">Edit product details, prices, expiry dates and photos directly below, then select Save changes. Photos may be JPG, PNG or WEBP, up to 3 MB. Leave the expiry date blank if it does not apply.</p>
         <div class="table-wrap">
             <table class="products-table">
