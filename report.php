@@ -165,7 +165,32 @@ $q=$pdo->prepare('SELECT expense_date,description,amount FROM expenses WHERE exp
                 </tbody>
             </table>
         </div>
-<div class="report-section"><h2>4. Operating expenses</h2><table class="report-table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody><?php if(!$expenseRows): ?><tr><td colspan="3">No operating expenses recorded for this reporting period.</td></tr><?php endif; ?><?php foreach($expenseRows as $row): ?><tr><td><?= htmlspecialchars($row['expense_date']) ?></td><td><?= htmlspecialchars($row['description']) ?></td><td><?= $fmt($row['amount']) ?></td></tr><?php endforeach; ?><tr class="total-row"><th colspan="2">Total operating expenses</th><th><?= $fmt($expenses) ?></th></tr></tbody></table></div>
+<div class="report-section">
+    <h2>4. Operating expenses</h2>
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if(!$expenseRows): ?>
+                <tr>
+                    <td colspan="3">No operating expenses recorded for this reporting period.</td>
+                </tr><?php endif; ?><?php foreach($expenseRows as $row): ?><tr>
+                    <td><?= htmlspecialchars($row['expense_date']) ?></td>
+                    <td><?= htmlspecialchars($row['description']) ?></td>
+                    <td><?= $fmt($row['amount']) ?></td>
+                </tr><?php endforeach; ?>
+                <tr class="total-row">
+                    <th colspan="2">Total operating expenses</th>
+                    <th><?= $fmt($expenses) ?></th>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 <div class="report-note">
     <strong>Important accounting note:</strong> Cost of goods sold is calculated from the purchase cost saved against each sale item. Sales made before purchase costs were recorded may show an understated cost of goods sold and an overstated profit. Confirm product cost prices and expense entries before relying on this report for formal accounts.</div><div class="report-footer">Pamoja Supermarket · Confidential management report · Amounts are stated in Kenyan shillings (KSh).</div>
 </section>
