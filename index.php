@@ -169,7 +169,28 @@ $chartMax=max(array_map(fn($r)=>(float)$r['total'],$chart)?:[1]);
             </div>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>Cashier</th><th>Sales</th><th class="right">Total</th></tr></thead><tbody><?php if(!$topCashiers): ?><tr><td colspan="3">No cashier activity.</td></tr><?php endif; ?><?php foreach($topCashiers as $c): ?><tr><td><?=htmlspecialchars($c['full_name'])?></td><td><?=(int)$c['transactions']?></td><td class="right">KSh <?=number_format((float)$c['sales'],2)?></td></tr><?php endforeach; ?></tbody></table></div></article></section><?php endif; ?>
+                    <thead>
+                        <tr>
+                            <th>Cashier</th>
+                            <th>Sales</th>
+                            <th class="right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if(!$topCashiers): ?>
+                            <tr>
+                                <td colspan="3">No cashier activity.</td>
+                            </tr><?php endif; ?><?php foreach($topCashiers as $c): ?>
+                                <tr>
+                                    <td><?=htmlspecialchars($c['full_name'])?></td>
+                                    <td><?=(int)$c['transactions']?></td>
+                                    <td class="right">KSh <?=number_format((float)$c['sales'],2)?></td>
+                                </tr><?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section><?php endif; ?>
 <section class="panel"><div class="panel-heading">
     <h2>Recent sales</h2>
     <a href="sales.php">View all</a>
