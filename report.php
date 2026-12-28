@@ -39,8 +39,20 @@ $q=$pdo->prepare('SELECT expense_date,description,amount FROM expenses WHERE exp
 </header>
 <main class="container">
     <section class="welcome">
-        <div><p class="eyebrow">ADMIN REPORTS</p><h1>Profit &amp; Loss Report</h1><p class="muted">A printable financial summary for Pamoja Supermarket.</p></div></section>
-<section class="panel filter-panel"><h2>Select reporting period</h2><form method="get" class="filter-form"><label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label><label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label><button class="button" type="submit">Generate report</button></form></section>
+        <div>
+            <p class="eyebrow">ADMIN REPORTS</p>
+            <h1>Profit &amp; Loss Report</h1>
+            <p class="muted">A printable financial summary for Pamoja Supermarket.</p>
+        </div>
+    </section>
+<section class="panel filter-panel">
+    <h2>Select reporting period</h2>
+    <form method="get" class="filter-form">
+        <label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label>
+        <label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label>
+        <button class="button" type="submit">Generate report</button>
+    </form>
+</section>
 <div class="report-actions"><button class="button" type="button" onclick="window.print()">Download / Save as PDF</button><a class="button secondary" href="analytics.php?from=<?= urlencode($from) ?>&amp;to=<?= urlencode($to) ?>">Back to Profit &amp; Loss</a></div>
 <section class="panel"><div class="report-header"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"><div class="report-meta"><h1>Profit &amp; Loss Statement</h1><strong>Reporting period</strong><br><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?><br>Generated: <?= date('d M Y, H:i') ?></div></div>
 <div class="report-kpis"><div class="report-kpi"><span>Sales revenue</span><strong><?= $fmt($revenue) ?></strong></div><div class="report-kpi"><span>Cost of goods sold</span><strong><?= $fmt($cogs) ?></strong></div><div class="report-kpi"><span>Gross profit</span><strong><?= $fmt($gross) ?></strong></div><div class="report-kpi"><span><?= $net<0?'Net loss':'Net profit' ?></span><strong class="<?= $net<0?'negative':'positive' ?>"><?= $fmt(abs($net)) ?></strong></div></div>
@@ -48,5 +60,9 @@ $q=$pdo->prepare('SELECT expense_date,description,amount FROM expenses WHERE exp
 <div class="report-section"><h2>2. Performance indicators</h2><table class="report-table"><tbody><tr><td>Number of sales transactions</td><td><?= number_format($transactions) ?></td></tr><tr><td>Gross profit margin</td><td><?= number_format($grossMargin,2) ?>%</td></tr><tr><td>Net profit margin</td><td><?= number_format($netMargin,2) ?>%</td></tr></tbody></table></div>
 <div class="report-section"><h2>3. Daily sales summary</h2><table class="report-table"><thead><tr><th>Date</th><th>Transactions</th><th>Sales revenue</th></tr></thead><tbody><?php if(!$daily): ?><tr><td colspan="3">No sales recorded for this reporting period.</td></tr><?php endif; ?><?php foreach($daily as $row): ?><tr><td><?= htmlspecialchars($row['report_date']) ?></td><td><?= number_format((int)$row['transactions']) ?></td><td><?= $fmt($row['revenue']) ?></td></tr><?php endforeach; ?><tr class="total-row"><th>Total</th><th><?= number_format($transactions) ?></th><th><?= $fmt($revenue) ?></th></tr></tbody></table></div>
 <div class="report-section"><h2>4. Operating expenses</h2><table class="report-table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody><?php if(!$expenseRows): ?><tr><td colspan="3">No operating expenses recorded for this reporting period.</td></tr><?php endif; ?><?php foreach($expenseRows as $row): ?><tr><td><?= htmlspecialchars($row['expense_date']) ?></td><td><?= htmlspecialchars($row['description']) ?></td><td><?= $fmt($row['amount']) ?></td></tr><?php endforeach; ?><tr class="total-row"><th colspan="2">Total operating expenses</th><th><?= $fmt($expenses) ?></th></tr></tbody></table></div>
-<div class="report-note"><strong>Important accounting note:</strong> Cost of goods sold is calculated from the purchase cost saved against each sale item. Sales made before purchase costs were recorded may show an understated cost of goods sold and an overstated profit. Confirm product cost prices and expense entries before relying on this report for formal accounts.</div><div class="report-footer">Pamoja Supermarket · Confidential management report · Amounts are stated in Kenyan shillings (KSh).</div>
-</section></main></body></html>
+<div class="report-note">
+    <strong>Important accounting note:</strong> Cost of goods sold is calculated from the purchase cost saved against each sale item. Sales made before purchase costs were recorded may show an understated cost of goods sold and an overstated profit. Confirm product cost prices and expense entries before relying on this report for formal accounts.</div><div class="report-footer">Pamoja Supermarket · Confidential management report · Amounts are stated in Kenyan shillings (KSh).</div>
+</section>
+</main>
+</body>
+</html>
