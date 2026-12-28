@@ -14,13 +14,32 @@ $gross=$revenue-$cogs; $net=$gross-$expenses; $grossMargin=$revenue>0?($gross/$r
 $q=$pdo->prepare('SELECT DATE(created_at) report_date,COUNT(*) transactions,SUM(total) revenue FROM sales WHERE DATE(created_at) BETWEEN ? AND ? GROUP BY DATE(created_at) ORDER BY DATE(created_at)'); $q->execute([$from,$to]); $daily=$q->fetchAll();
 $q=$pdo->prepare('SELECT expense_date,description,amount FROM expenses WHERE expense_date BETWEEN ? AND ? ORDER BY expense_date,id'); $q->execute([$from,$to]); $expenseRows=$q->fetchAll();
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profit and Loss Report | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium">
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit and Loss Report | Pamoja Supermarket</title>
+<link rel="stylesheet" href="style.css?v=20261223-premium">
 <style>
 .report-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.report-header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:3px solid #17365d;padding-bottom:18px}.report-header img{max-width:220px;max-height:85px;object-fit:contain}.report-meta{text-align:right;color:#526174}.report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.report-kpi{border:1px solid #d9e1ea;border-radius:10px;padding:14px;background:#f8fafc}.report-kpi span{display:block;color:#526174;font-size:12px;margin-bottom:7px}.report-kpi strong{font-size:18px;color:#142b49}.report-section{margin:24px 0}.report-section h2{font-size:18px;border-bottom:1px solid #d9e1ea;padding-bottom:8px}.report-table{width:100%;border-collapse:collapse}.report-table th,.report-table td{padding:10px;border-bottom:1px solid #e1e7ee;text-align:left}.report-table th:last-child,.report-table td:last-child{text-align:right}.report-table .total-row th,.report-table .total-row td{font-weight:700;background:#f1f5f9}.report-note{background:#fff8e8;border-left:4px solid #d69b22;padding:12px;color:#59451c;font-size:13px}.report-footer{margin-top:35px;padding-top:12px;border-top:1px solid #d9e1ea;color:#667085;font-size:12px}.positive{color:#167044}.negative{color:#b42318}@media(max-width:700px){.report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report-header{align-items:flex-start;flex-direction:column}.report-meta{text-align:left}}
 @media print{@page{size:A4;margin:14mm}body{background:#fff!important;color:#111!important;font-size:11px}.topbar,.report-actions,.filter-panel{display:none!important}.container{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}.panel,.report-kpi{box-shadow:none!important;break-inside:avoid}.report-kpis{grid-template-columns:repeat(4,1fr);gap:7px}.report-kpi{padding:9px}.report-kpi strong{font-size:14px}.report-section{break-inside:avoid}.report-table th,.report-table td{padding:7px}.report-note{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style></head><body>
-<header class="topbar"><a class="brand" href="index.php"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket"></a><nav><a href="index.php">Dashboard</a><a href="analytics.php">Profit &amp; Loss</a><a href="report.php">Generate report</a><a href="logout.php">Sign out</a></nav></header>
-<main class="container"><section class="welcome"><div><p class="eyebrow">ADMIN REPORTS</p><h1>Profit &amp; Loss Report</h1><p class="muted">A printable financial summary for Pamoja Supermarket.</p></div></section>
+</style>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="index.php">
+        <img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket">
+    </a>
+    <nav>
+        <a href="index.php">Dashboard</a>
+        <a href="analytics.php">Profit &amp; Loss</a>
+        <a href="report.php">Generate report</a>
+        <a href="logout.php">Sign out</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="welcome">
+        <div><p class="eyebrow">ADMIN REPORTS</p><h1>Profit &amp; Loss Report</h1><p class="muted">A printable financial summary for Pamoja Supermarket.</p></div></section>
 <section class="panel filter-panel"><h2>Select reporting period</h2><form method="get" class="filter-form"><label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label><label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label><button class="button" type="submit">Generate report</button></form></section>
 <div class="report-actions"><button class="button" type="button" onclick="window.print()">Download / Save as PDF</button><a class="button secondary" href="analytics.php?from=<?= urlencode($from) ?>&amp;to=<?= urlencode($to) ?>">Back to Profit &amp; Loss</a></div>
 <section class="panel"><div class="report-header"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"><div class="report-meta"><h1>Profit &amp; Loss Statement</h1><strong>Reporting period</strong><br><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?><br>Generated: <?= date('d M Y, H:i') ?></div></div>
