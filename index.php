@@ -24,8 +24,40 @@ $chartMax=max(array_map(fn($r)=>(float)$r['total'],$chart)?:[1]);
         <link rel="stylesheet" href="style.css?v=20261223-premium">
     </head>
     <body>
-<header class="topbar"><a class="brand" href="index.php"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav><a class="active" href="index.php">Dashboard</a><?php if($isAdmin): ?><a href="products.php">Products</a><a href="restock.php">Restock</a><a href="suppliers.php">Suppliers</a><a href="purchase_orders.php">Purchase orders</a><a href="expiry.php">Expiry alerts</a><?php endif; ?><a href="pos.php">New sale</a><a href="sales.php">Sales</a><?php if($isAdmin): ?><a href="analytics.php">Profit &amp; Loss</a><a href="shifts.php">Cashier shifts</a><a href="users.php">Staff</a><?php else: ?><a href="shifts.php">My shift</a><?php endif; ?><span class="nav-user"><?=htmlspecialchars($_SESSION['full_name']??'')?> · <?=htmlspecialchars(ucfirst($_SESSION['role']??''))?></span><a href="logout.php">Sign out</a></nav></header>
-<main class="container"><section class="welcome"><div><p class="eyebrow">POINT OF SALE</p><h1><?= $isAdmin ? 'Admin dashboard' : 'Cashier dashboard' ?></h1><p class="muted">A live overview of supermarket performance and operations.</p></div><a class="button" href="pos.php">＋ New sale</a></section>
+<header class="topbar">
+    <a class="brand" href="index.php">
+        <img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo">
+    </a>
+    <nav>
+        <a class="active" href="index.php">Dashboard
+        </a>
+        <?php if($isAdmin): ?>
+            <a href="products.php">Products</a>
+            <a href="restock.php">Restock</a>
+            <a href="suppliers.php">Suppliers</a>
+            <a href="purchase_orders.php">Purchase orders</a>
+            <a href="expiry.php">Expiry alerts</a>
+            <?php endif; ?><a href="pos.php">New sale
+
+            </a>
+            <a href="sales.php">Sales</a>
+            <?php if($isAdmin): ?><a href="analytics.php">Profit &amp; Loss
+
+            </a>
+            <a href="shifts.php">Cashier shifts</a>
+            <a href="users.php">Staff</a><?php else: ?>
+                <a href="shifts.php">My shift</a>
+                <?php endif; ?>
+                <span class="nav-user"><?=htmlspecialchars($_SESSION['full_name']??'')?> · <?=htmlspecialchars(ucfirst($_SESSION['role']??''))?></span>
+                <a href="logout.php">Sign out
+
+                </a>
+            </nav>
+        </header>
+<main class="container">
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">POINT OF SALE</p><h1><?= $isAdmin ? 'Admin dashboard' : 'Cashier dashboard' ?></h1><p class="muted">A live overview of supermarket performance and operations.</p></div><a class="button" href="pos.php">＋ New sale</a></section>
 <section class="stats dashboard-stats">
 <a class="stat-link" href="sales.php?period=today" aria-label="View sales recorded today"><article class="stat"><span>Sales today <small class="stat-action">View transactions →</small></span><strong>KSh <?=number_format($today,2)?></strong></article></a>
 <a class="stat-link" href="sales.php?period=today" aria-label="View today's transactions"><article class="stat"><span>Transactions today <small class="stat-action">View transactions →</small></span><strong><?=$txToday?></strong></article></a>
