@@ -53,8 +53,18 @@ $q=$pdo->prepare('SELECT expense_date,description,amount FROM expenses WHERE exp
         <button class="button" type="submit">Generate report</button>
     </form>
 </section>
-<div class="report-actions"><button class="button" type="button" onclick="window.print()">Download / Save as PDF</button><a class="button secondary" href="analytics.php?from=<?= urlencode($from) ?>&amp;to=<?= urlencode($to) ?>">Back to Profit &amp; Loss</a></div>
-<section class="panel"><div class="report-header"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"><div class="report-meta"><h1>Profit &amp; Loss Statement</h1><strong>Reporting period</strong><br><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?><br>Generated: <?= date('d M Y, H:i') ?></div></div>
+<div class="report-actions">
+    <button class="button" type="button" onclick="window.print()">Download / Save as PDF</button>
+    <a class="button secondary" href="analytics.php?from=<?= urlencode($from) ?>&amp;to=<?= urlencode($to) ?>">Back to Profit &amp; Loss</a>
+</div>
+<section class="panel">
+    <div class="report-header">
+        <img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo">
+        <div class="report-meta">
+            <h1>Profit &amp; Loss Statement</h1>
+            <strong>Reporting period</strong><br><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?><br>Generated: <?= date('d M Y, H:i') ?>
+        </div>
+    </div>
 <div class="report-kpis"><div class="report-kpi"><span>Sales revenue</span><strong><?= $fmt($revenue) ?></strong></div><div class="report-kpi"><span>Cost of goods sold</span><strong><?= $fmt($cogs) ?></strong></div><div class="report-kpi"><span>Gross profit</span><strong><?= $fmt($gross) ?></strong></div><div class="report-kpi"><span><?= $net<0?'Net loss':'Net profit' ?></span><strong class="<?= $net<0?'negative':'positive' ?>"><?= $fmt(abs($net)) ?></strong></div></div>
 <div class="report-section"><h2>1. Profit and loss statement</h2><table class="report-table"><tbody><tr><td>Sales revenue</td><td><?= $fmt($revenue) ?></td></tr><tr><td>Less: Cost of goods sold</td><td><?= $fmt($cogs) ?></td></tr><tr class="total-row"><th>Gross profit</th><th><?= $fmt($gross) ?></th></tr><tr><td>Less: Operating expenses</td><td><?= $fmt($expenses) ?></td></tr><tr class="total-row"><th>Net <?= $net<0?'loss':'profit' ?></th><th class="<?= $net<0?'negative':'positive' ?>"><?= $fmt($net) ?></th></tr></tbody></table></div>
 <div class="report-section"><h2>2. Performance indicators</h2><table class="report-table"><tbody><tr><td>Number of sales transactions</td><td><?= number_format($transactions) ?></td></tr><tr><td>Gross profit margin</td><td><?= number_format($grossMargin,2) ?>%</td></tr><tr><td>Net profit margin</td><td><?= number_format($netMargin,2) ?>%</td></tr></tbody></table></div>
