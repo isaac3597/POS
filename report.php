@@ -83,7 +83,33 @@ $q=$pdo->prepare('SELECT expense_date,description,amount FROM expenses WHERE exp
         <strong class="<?= $net<0?'negative':'positive' ?>"><?= $fmt(abs($net)) ?></strong>
     </div>
 </div>
-<div class="report-section"><h2>1. Profit and loss statement</h2><table class="report-table"><tbody><tr><td>Sales revenue</td><td><?= $fmt($revenue) ?></td></tr><tr><td>Less: Cost of goods sold</td><td><?= $fmt($cogs) ?></td></tr><tr class="total-row"><th>Gross profit</th><th><?= $fmt($gross) ?></th></tr><tr><td>Less: Operating expenses</td><td><?= $fmt($expenses) ?></td></tr><tr class="total-row"><th>Net <?= $net<0?'loss':'profit' ?></th><th class="<?= $net<0?'negative':'positive' ?>"><?= $fmt($net) ?></th></tr></tbody></table></div>
+<div class="report-section">
+    <h2>1. Profit and loss statement</h2>
+    <table class="report-table">
+        <tbody>
+            <tr>
+                <td>Sales revenue</td>
+                <td><?= $fmt($revenue) ?></td>
+            </tr>
+            <tr>
+                <td>Less: Cost of goods sold</td>
+                <td><?= $fmt($cogs) ?></td>
+            </tr>
+            <tr class="total-row">
+                <th>Gross profit</th>
+                <th><?= $fmt($gross) ?></th>
+            </tr>
+            <tr>
+                <td>Less: Operating expenses</td>
+                <td><?= $fmt($expenses) ?></td>
+            </tr>
+            <tr class="total-row">
+                <th>Net <?= $net<0?'loss':'profit' ?></th>
+                <th class="<?= $net<0?'negative':'positive' ?>"><?= $fmt($net) ?></th>
+            </tr>
+        </tbody>
+    </table>
+</div>
 <div class="report-section"><h2>2. Performance indicators</h2><table class="report-table"><tbody><tr><td>Number of sales transactions</td><td><?= number_format($transactions) ?></td></tr><tr><td>Gross profit margin</td><td><?= number_format($grossMargin,2) ?>%</td></tr><tr><td>Net profit margin</td><td><?= number_format($netMargin,2) ?>%</td></tr></tbody></table></div>
 <div class="report-section"><h2>3. Daily sales summary</h2><table class="report-table"><thead><tr><th>Date</th><th>Transactions</th><th>Sales revenue</th></tr></thead><tbody><?php if(!$daily): ?><tr><td colspan="3">No sales recorded for this reporting period.</td></tr><?php endif; ?><?php foreach($daily as $row): ?><tr><td><?= htmlspecialchars($row['report_date']) ?></td><td><?= number_format((int)$row['transactions']) ?></td><td><?= $fmt($row['revenue']) ?></td></tr><?php endforeach; ?><tr class="total-row"><th>Total</th><th><?= number_format($transactions) ?></th><th><?= $fmt($revenue) ?></th></tr></tbody></table></div>
 <div class="report-section"><h2>4. Operating expenses</h2><table class="report-table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody><?php if(!$expenseRows): ?><tr><td colspan="3">No operating expenses recorded for this reporting period.</td></tr><?php endif; ?><?php foreach($expenseRows as $row): ?><tr><td><?= htmlspecialchars($row['expense_date']) ?></td><td><?= htmlspecialchars($row['description']) ?></td><td><?= $fmt($row['amount']) ?></td></tr><?php endforeach; ?><tr class="total-row"><th colspan="2">Total operating expenses</th><th><?= $fmt($expenses) ?></th></tr></tbody></table></div>
