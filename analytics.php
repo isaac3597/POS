@@ -56,9 +56,23 @@ $margin=$revenue>0?($gross/$revenue)*100:0; $netMargin=$revenue>0?($net/$revenue
         <a href="logout.php">Sign out</a>
     </nav>
 </header>
-<main class="container"><section class="welcome"><div><p class="eyebrow">ADMIN REPORTS</p><h1>Profit & Loss</h1><p class="muted">Business performance for the selected period.</p></div></section>
-<?php if($expenseMessage): ?><div class="notice <?= str_contains($expenseMessage,'recorded')?'success':'error' ?>"><?= htmlspecialchars($expenseMessage) ?></div><?php endif; ?>
-<section class="panel"><h2>Reporting period</h2><form method="get" class="filter-form"><label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label><label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label><button class="button">View report</button></form></section>
+<main class="container"><section class="welcome">
+    <div>
+        <p class="eyebrow">ADMIN REPORTS</p>
+        <h1>Profit & Loss</h1>
+        <p class="muted">Business performance for the selected period.</p>
+    </div>
+</section>
+<?php if($expenseMessage): ?>
+    <div class="notice <?= str_contains($expenseMessage,'recorded')?'success':'error' ?>"><?= htmlspecialchars($expenseMessage) ?></div><?php endif; ?>
+<section class="panel">
+    <h2>Reporting period</h2>
+    <form method="get" class="filter-form">
+        <label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label>
+        <label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label>
+        <button class="button">View report</button>
+    </form>
+</section>
 <section class="stats analytics-stats"><article class="stat"><span>Sales revenue</span><strong>KSh <?= number_format($revenue,2) ?></strong><small><?= $transactions ?> sales</small></article><article class="stat"><span>Cost of goods sold</span><strong>KSh <?= number_format($cogs,2) ?></strong></article><article class="stat"><span>Gross profit</span><strong>KSh <?= number_format($gross,2) ?></strong></article><article class="stat"><span>Operating expenses</span><strong>KSh <?= number_format($expenses,2) ?></strong></article><article class="stat <?= $net<0?'loss-stat':'profit-stat' ?>"><span>Net <?= $net<0?'loss':'profit' ?></span><strong>KSh <?= number_format(abs($net),2) ?></strong></article></section>
 <?php
 $grossGauge=max(0,min(100,$margin));
@@ -66,7 +80,16 @@ $expenseGauge=max(0,min(100,$expenseRatio));
 $netGauge=max(0,min(100,$netMargin));
 ?>
 <section class="infographic-grid" aria-label="Profit and loss key performance indicators">
-<article class="infographic-card"><div class="gauge gauge-green" style="--gauge-value:<?= $grossGauge ?>"><span><?= number_format($margin,1) ?>%</span></div><div class="gauge-copy"><small>GROSS PROFIT MARGIN</small><strong>KSh <?= number_format($gross,2) ?></strong><p>Share of sales remaining after product costs.</p></div></article>
+<article class="infographic-card">
+    <div class="gauge gauge-green" style="--gauge-value:<?= $grossGauge ?>">
+        <span><?= number_format($margin,1) ?>%</span>
+    </div>
+    <div class="gauge-copy">
+        <small>GROSS PROFIT MARGIN</small>
+        <strong>KSh <?= number_format($gross,2) ?></strong>
+        <p>Share of sales remaining after product costs.</p>
+    </div>
+</article>
 <article class="infographic-card"><div class="gauge gauge-amber" style="--gauge-value:<?= $expenseGauge ?>"><span><?= number_format($expenseRatio,1) ?>%</span></div><div class="gauge-copy"><small>EXPENSE-TO-SALES RATIO</small><strong>KSh <?= number_format($expenses,2) ?></strong><p>Share of revenue used for operating expenses.</p></div></article>
 <article class="infographic-card"><div class="gauge <?= $net<0?'gauge-red':'gauge-blue' ?>" style="--gauge-value:<?= $netGauge ?>"><span><?= number_format($netMargin,1) ?>%</span></div><div class="gauge-copy"><small>NET PROFIT MARGIN</small><strong><?= $net<0?'Net loss':'Net profit' ?>: KSh <?= number_format(abs($net),2) ?></strong><p><?= $net<0?'Costs and expenses exceeded sales revenue.':'Revenue remaining after product costs and expenses.' ?></p></div></article>
 </section>
