@@ -74,7 +74,29 @@ $margin=$revenue>0?($gross/$revenue)*100:0; $netMargin=$revenue>0?($net/$revenue
         <button class="button">View report</button>
     </form>
 </section>
-<section class="stats analytics-stats"><article class="stat"><span>Sales revenue</span><strong>KSh <?= number_format($revenue,2) ?></strong><small><?= $transactions ?> sales</small></article><article class="stat"><span>Cost of goods sold</span><strong>KSh <?= number_format($cogs,2) ?></strong></article><article class="stat"><span>Gross profit</span><strong>KSh <?= number_format($gross,2) ?></strong></article><article class="stat"><span>Operating expenses</span><strong>KSh <?= number_format($expenses,2) ?></strong></article><article class="stat <?= $net<0?'loss-stat':'profit-stat' ?>"><span>Net <?= $net<0?'loss':'profit' ?></span><strong>KSh <?= number_format(abs($net),2) ?></strong></article></section>
+<section class="stats analytics-stats">
+    <article class="stat">
+        <span>Sales revenue</span>
+        <strong>KSh <?= number_format($revenue,2) ?></strong>
+        <small><?= $transactions ?> sales</small>
+    </article>
+    <article class="stat">
+        <span>Cost of goods sold</span>
+        <strong>KSh <?= number_format($cogs,2) ?></strong>
+    </article>
+    <article class="stat">
+        <span>Gross profit</span>
+        <strong>KSh <?= number_format($gross,2) ?></strong>
+    </article>
+    <article class="stat">
+        <span>Operating expenses</span>
+        <strong>KSh <?= number_format($expenses,2) ?></strong>
+    </article>
+    <article class="stat <?= $net<0?'loss-stat':'profit-stat' ?>">
+        <span>Net <?= $net<0?'loss':'profit' ?></span>
+        <strong>KSh <?= number_format(abs($net),2) ?></strong>
+    </article>
+</section>
 <?php
 $grossGauge=max(0,min(100,$margin));
 $expenseGauge=max(0,min(100,$expenseRatio));
