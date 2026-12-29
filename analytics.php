@@ -31,8 +31,26 @@ $margin=$revenue>0?($gross/$revenue)*100:0; $netMargin=$revenue>0?($net/$revenue
 ?>
 <!DOCTYPE html>
 <html lang="en">
-    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profit & Loss | Pamoja Supermarket</title><link rel="stylesheet" href="style.css?v=20261223-premium"></head><body>
-<header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="analytics.php">Profit & Loss</a><a href="report.php?from=<?= urlencode($from) ?>&amp;to=<?= urlencode($to) ?>">Generate PDF report</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a href="users.php">Staff accounts</a><span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin</span><a href="logout.php">Sign out</a></nav></header>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Profit & Loss | Pamoja Supermarket</title>
+        <link rel="stylesheet" href="style.css?v=20261223-premium">
+    </head>
+    <body>
+<header class="topbar">
+    <a class="brand" href="index.php" aria-label="Pamoja Supermarket home">
+        <img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo">
+    </a>
+    <nav>
+        <a href="index.php">Dashboard</a>
+        <a href="products.php">Products</a>
+        <a href="analytics.php">Profit & Loss</a>
+        <a href="report.php?from=<?= urlencode($from) ?>&amp;to=<?= urlencode($to) ?>">Generate PDF report</a>
+        <a href="pos.php">New sale</a>
+        <a href="sales.php">Sales</a>
+        <a href="users.php">Staff accounts</a>
+        <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin</span><a href="logout.php">Sign out</a></nav></header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">ADMIN REPORTS</p><h1>Profit & Loss</h1><p class="muted">Business performance for the selected period.</p></div></section>
 <?php if($expenseMessage): ?><div class="notice <?= str_contains($expenseMessage,'recorded')?'success':'error' ?>"><?= htmlspecialchars($expenseMessage) ?></div><?php endif; ?>
 <section class="panel"><h2>Reporting period</h2><form method="get" class="filter-form"><label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label><label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label><button class="button">View report</button></form></section>
