@@ -141,13 +141,99 @@ $netGauge=max(0,min(100,$netMargin));
     </i>Expenses
 </span>
 </div>
-<div class="chart-summary"><strong><?= count($dailyRows) ?> reporting days</strong><span>Daily amounts in Kenyan shillings (KSh)</span></div><div class="bar-chart" role="img" aria-label="Daily comparison of revenue, cost of goods sold and operating expenses">
-<?php foreach($dailyRows as $day): ?><div class="bar-day"><div class="bar-values"><span class="revenue-bar" style="height:<?= max(2,((float)$day['revenue']/$chartMax)*150) ?>px" title="Revenue KSh <?= number_format((float)$day['revenue'],2) ?>"></span><span class="cogs-bar" style="height:<?= max(2,((float)$day['cogs']/$chartMax)*150) ?>px" title="Cost of goods KSh <?= number_format((float)$day['cogs'],2) ?>"></span><span class="expenses-bar" style="height:<?= max(2,((float)$day['expenses']/$chartMax)*150) ?>px" title="Expenses KSh <?= number_format((float)$day['expenses'],2) ?>"></span></div><small><?= htmlspecialchars(date('d M',strtotime($day['report_date']))) ?></small></div><?php endforeach; ?>
-</div><p class="muted small-note">Bar heights are scaled to the highest daily value in the selected period. Hover over a bar to see its amount.</p><?php endif; ?></section>
-<section class="panel"><h2>Where the money goes</h2><p class="muted">Breakdown of sales revenue for the selected period.</p>
+<div class="chart-summary">
+    <strong>
+        <?= count($dailyRows) ?> reporting days
+    </strong>
+    <span>Daily amounts in Kenyan shillings (KSh)
+
+    </span>
+</div>
+<div class="bar-chart" role="img" aria-label="Daily comparison of revenue, cost of goods sold and operating expenses">
+<?php foreach($dailyRows as $day): ?>
+    <div class="bar-day">
+        <div class="bar-values">
+            <span class="revenue-bar" style="height:<?= max(2,((float)$day['revenue']/$chartMax)*150) ?>px" title="Revenue KSh <?= number_format((float)$day['revenue'],2) ?>">
+
+            </span>
+            <span class="cogs-bar" style="height:<?= max(2,((float)$day['cogs']/$chartMax)*150) ?>px" title="Cost of goods KSh <?= number_format((float)$day['cogs'],2) ?>">
+
+            </span>
+            <span class="expenses-bar" style="height:<?= max(2,((float)$day['expenses']/$chartMax)*150) ?>px" title="Expenses KSh <?= number_format((float)$day['expenses'],2) ?>">
+
+            </span>
+        </div>
+        <small><?= htmlspecialchars(date('d M',strtotime($day['report_date']))) ?>
+    </small>
+</div><?php endforeach; ?>
+</div>
+<p class="muted small-note">Bar heights are scaled to the highest daily value in the selected period. Hover over a bar to see its amount.
+
+</p><?php endif; ?>
+</section>
+<section class="panel">
+    <h2>Where the money goes
+
+    </h2><p class="muted">Breakdown of sales revenue for the selected period.</p>
 <?php $breakdownTotal=max(0.0,$revenue); $cogsWidth=$breakdownTotal>0?min(100,($cogs/$breakdownTotal)*100):0; $expenseWidth=$breakdownTotal>0?min(100,($expenses/$breakdownTotal)*100):0; $profitWidth=$breakdownTotal>0?min(100,(max(0,$net)/$breakdownTotal)*100):0; ?>
-<div class="money-breakdown"><div class="breakdown-track"><span class="breakdown-cogs" style="width:<?= $cogsWidth ?>%"></span><span class="breakdown-expenses" style="width:<?= $expenseWidth ?>%"></span><span class="breakdown-profit" style="width:<?= $profitWidth ?>%"></span></div><div class="breakdown-items"><div><i class="legend-cogs"></i><span>Cost of goods</span><strong>KSh <?= number_format($cogs,2) ?></strong></div><div><i class="legend-expenses"></i><span>Operating expenses</span><strong>KSh <?= number_format($expenses,2) ?></strong></div><div><i class="legend-revenue"></i><span>Net profit</span><strong>KSh <?= number_format($net,2) ?></strong></div></div><p class="muted small-note">The visual allocation uses revenue as its base. If the business records a net loss, the loss is shown in the figures above rather than as a positive segment.</p></div></section>
-<section class="panel"><h2>Profit and loss statement</h2><div class="table-wrap"><table><tbody><tr><td>Sales revenue</td><td class="right">KSh <?= number_format($revenue,2) ?></td></tr><tr><td>Less: Cost of goods sold</td><td class="right">KSh <?= number_format($cogs,2) ?></td></tr><tr><th>Gross profit</th><th class="right">KSh <?= number_format($gross,2) ?></th></tr><tr><td>Less: Operating expenses</td><td class="right">KSh <?= number_format($expenses,2) ?></td></tr><tr><th>Net <?= $net<0?'loss':'profit' ?></th><th class="right">KSh <?= number_format($net,2) ?></th></tr></tbody></table></div><p class="muted small-note">Net profit = sales revenue − cost of goods sold − recorded operating expenses.</p></section>
+<div class="money-breakdown">
+    <div class="breakdown-track">
+        <span class="breakdown-cogs" style="width:<?= $cogsWidth ?>%">
+
+        </span>
+        <span class="breakdown-expenses" style="width:<?= $expenseWidth ?>%">
+
+        </span>
+        <span class="breakdown-profit" style="width:<?= $profitWidth ?>%">
+
+        </span>
+    </div>
+    <div class="breakdown-items">
+        <div>
+            <i class="legend-cogs">
+
+            </i>
+            <span>Cost of goods</span>
+            <strong>KSh <?= number_format($cogs,2) ?></strong>
+        </div>
+        <div><i class="legend-expenses">
+
+        </i>
+        <span>Operating expenses</span>
+        <strong>KSh <?= number_format($expenses,2) ?></strong>
+    </div>
+    <div>
+        <i class="legend-revenue"></i>
+        <span>Net profit</span>
+        <strong>KSh <?= number_format($net,2) ?></strong>
+    </div>
+</div>
+<p class="muted small-note">The visual allocation uses revenue as its base. If the business records a net loss, the loss is shown in the figures above rather than as a positive segment.
+
+</p>
+</div>
+</section>
+<section class="panel">
+    <h2>Profit and loss statement</h2>
+    <div class="table-wrap">
+        <table>
+            <tbody>
+                <tr>
+                    <td>Sales revenue</td>
+                    <td class="right">KSh <?= number_format($revenue,2) ?></td>
+                </tr>
+                <tr>
+                    <td>Less: Cost of goods sold</td>
+                    <td class="right">KSh <?= number_format($cogs,2) ?>
+                </td>
+            </tr>
+            <tr>
+                <th>Gross profit</th>
+                <th class="right">KSh <?= number_format($gross,2) ?></th>
+            </tr>
+            <tr>
+                <td>Less: Operating expenses</td>
+                <td class="right">KSh <?= number_format($expenses,2) ?></td></tr><tr><th>Net <?= $net<0?'loss':'profit' ?></th><th class="right">KSh <?= number_format($net,2) ?></th></tr></tbody></table></div><p class="muted small-note">Net profit = sales revenue − cost of goods sold − recorded operating expenses.</p></section>
 <section class="panel"><h2>Record operating expense</h2><form method="post" class="expense-form"><input type="hidden" name="action" value="expense"><label>Description<input name="description" placeholder="Rent, electricity, transport..." required maxlength="180"></label><label>Amount (KSh)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Date<input name="expense_date" type="date" value="<?= date('Y-m-d') ?>" required></label><button class="button">Add expense</button></form></section>
 <section class="panel"><h2>Recorded expenses</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th class="right">Amount</th></tr></thead><tbody><?php if(!$expenseRows): ?><tr><td colspan="3">No expenses for this period.</td></tr><?php endif; ?><?php foreach($expenseRows as $e): ?><tr><td><?= htmlspecialchars($e['expense_date']) ?></td><td><?= htmlspecialchars($e['description']) ?></td><td class="right">KSh <?= number_format((float)$e['amount'],2) ?></td></tr><?php endforeach; ?></tbody></table></div></section>
 <p class="muted small-note">Important: enter each product's purchase cost in the database before recording new sales. Historical sales from before this update have no saved purchase cost and cannot show an accurate historical gross profit.</p></main></body></html>
