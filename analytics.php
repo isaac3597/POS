@@ -90,8 +90,29 @@ $netGauge=max(0,min(100,$netMargin));
         <p>Share of sales remaining after product costs.</p>
     </div>
 </article>
-<article class="infographic-card"><div class="gauge gauge-amber" style="--gauge-value:<?= $expenseGauge ?>"><span><?= number_format($expenseRatio,1) ?>%</span></div><div class="gauge-copy"><small>EXPENSE-TO-SALES RATIO</small><strong>KSh <?= number_format($expenses,2) ?></strong><p>Share of revenue used for operating expenses.</p></div></article>
-<article class="infographic-card"><div class="gauge <?= $net<0?'gauge-red':'gauge-blue' ?>" style="--gauge-value:<?= $netGauge ?>"><span><?= number_format($netMargin,1) ?>%</span></div><div class="gauge-copy"><small>NET PROFIT MARGIN</small><strong><?= $net<0?'Net loss':'Net profit' ?>: KSh <?= number_format(abs($net),2) ?></strong><p><?= $net<0?'Costs and expenses exceeded sales revenue.':'Revenue remaining after product costs and expenses.' ?></p></div></article>
+<article class="infographic-card">
+    <div class="gauge gauge-amber" style="--gauge-value:<?= $expenseGauge ?>">
+        <span><?= number_format($expenseRatio,1) ?>%</span>
+    </div>
+    <div class="gauge-copy">
+        <small>EXPENSE-TO-SALES RATIO</small>
+        <strong>KSh <?= number_format($expenses,2) ?></strong>
+        <p>Share of revenue used for operating expenses.</p>
+    </div>
+</article>
+<article class="infographic-card">
+    <div class="gauge <?= $net<0?'gauge-red':'gauge-blue' ?>" style="--gauge-value:<?= $netGauge ?>">
+        <span><?= number_format($netMargin,1) ?>%</span>
+    </div>
+    <div class="gauge-copy">
+        <small>NET PROFIT MARGIN</small>
+        <strong><?= $net<0?'Net loss':'Net profit' ?>: KSh <?= number_format(abs($net),2) ?>
+    </strong>
+    <p><?= $net<0?'Costs and expenses exceeded sales revenue.':'Revenue remaining after product costs and expenses.' ?>
+
+    </p>
+</div>
+</article>
 </section>
 <section class="panel"><div class="panel-heading"><div><h2>Performance graph</h2><p class="muted">Daily revenue, cost of goods sold and operating expenses.</p></div><span class="chart-period"><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?></span></div>
 <?php if(!$dailyRows): ?><p class="muted">No sales or expenses recorded for this period.</p><?php else: ?>
