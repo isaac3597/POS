@@ -56,7 +56,8 @@ $margin=$revenue>0?($gross/$revenue)*100:0; $netMargin=$revenue>0?($net/$revenue
         <a href="logout.php">Sign out</a>
     </nav>
 </header>
-<main class="container"><section class="welcome">
+<main class="container">
+    <section class="welcome">
     <div>
         <p class="eyebrow">ADMIN REPORTS</p>
         <h1>Profit & Loss</h1>
@@ -233,7 +234,59 @@ $netGauge=max(0,min(100,$netMargin));
             </tr>
             <tr>
                 <td>Less: Operating expenses</td>
-                <td class="right">KSh <?= number_format($expenses,2) ?></td></tr><tr><th>Net <?= $net<0?'loss':'profit' ?></th><th class="right">KSh <?= number_format($net,2) ?></th></tr></tbody></table></div><p class="muted small-note">Net profit = sales revenue − cost of goods sold − recorded operating expenses.</p></section>
-<section class="panel"><h2>Record operating expense</h2><form method="post" class="expense-form"><input type="hidden" name="action" value="expense"><label>Description<input name="description" placeholder="Rent, electricity, transport..." required maxlength="180"></label><label>Amount (KSh)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Date<input name="expense_date" type="date" value="<?= date('Y-m-d') ?>" required></label><button class="button">Add expense</button></form></section>
-<section class="panel"><h2>Recorded expenses</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th class="right">Amount</th></tr></thead><tbody><?php if(!$expenseRows): ?><tr><td colspan="3">No expenses for this period.</td></tr><?php endif; ?><?php foreach($expenseRows as $e): ?><tr><td><?= htmlspecialchars($e['expense_date']) ?></td><td><?= htmlspecialchars($e['description']) ?></td><td class="right">KSh <?= number_format((float)$e['amount'],2) ?></td></tr><?php endforeach; ?></tbody></table></div></section>
-<p class="muted small-note">Important: enter each product's purchase cost in the database before recording new sales. Historical sales from before this update have no saved purchase cost and cannot show an accurate historical gross profit.</p></main></body></html>
+                <td class="right">KSh <?= number_format($expenses,2) ?></td>
+            </tr>
+            <tr>
+                <th>Net <?= $net<0?'loss':'profit' ?></th>
+                <th class="right">KSh <?= number_format($net,2) ?></th>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p class="muted small-note">Net profit = sales revenue − cost of goods sold − recorded operating expenses.</p>
+</section>
+<section class="panel">
+    <h2>Record operating expense</h2>
+    <form method="post" class="expense-form">
+        <input type="hidden" name="action" value="expense">
+        <label>Description
+            <input name="description" placeholder="Rent, electricity, transport..." required maxlength="180">
+        </label>
+        <label>Amount (KSh)
+            <input name="amount" type="number" min="0.01" step="0.01" required>
+        </label>
+        <label>Date<input name="expense_date" type="date" value="<?= date('Y-m-d') ?>" required>
+    </label><button class="button">Add expense
+
+    </button>
+</form>
+</section>
+<section class="panel">
+    <h2>Recorded expenses</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th class="right">Amount</th>
+                </tr>
+            </thead>
+            <tbody><?php if(!$expenseRows): ?>
+                <tr>
+                    <td colspan="3">No expenses for this period.</td>
+                </tr><?php endif; ?><?php foreach($expenseRows as $e): ?><tr>
+                    <td><?= htmlspecialchars($e['expense_date']) ?></td>
+                    <td><?= htmlspecialchars($e['description']) ?></td>
+                    <td class="right">KSh <?= number_format((float)$e['amount'],2) ?></td>
+                </tr><?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</section>
+<p class="muted small-note">Important: enter each product's purchase cost in the database before recording new sales. Historical sales from before this update have no saved purchase cost and cannot show an accurate historical gross profit.
+
+</p>
+</main>
+</body>
+</html>
