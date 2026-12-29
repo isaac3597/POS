@@ -114,9 +114,33 @@ $netGauge=max(0,min(100,$netMargin));
 </div>
 </article>
 </section>
-<section class="panel"><div class="panel-heading"><div><h2>Performance graph</h2><p class="muted">Daily revenue, cost of goods sold and operating expenses.</p></div><span class="chart-period"><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?></span></div>
-<?php if(!$dailyRows): ?><p class="muted">No sales or expenses recorded for this period.</p><?php else: ?>
-<div class="legend"><span><i class="legend-revenue"></i>Revenue</span><span><i class="legend-cogs"></i>Cost of goods</span><span><i class="legend-expenses"></i>Expenses</span></div>
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Performance graph</h2>
+            <p class="muted">Daily revenue, cost of goods sold and operating expenses.</p>
+        </div>
+        <span class="chart-period"><?= htmlspecialchars($from) ?> to <?= htmlspecialchars($to) ?>
+    </span>
+</div>
+<?php if(!$dailyRows): ?><p class="muted">No sales or expenses recorded for this period.
+
+</p><?php else: ?>
+<div class="legend">
+    <span>
+        <i class="legend-revenue">
+
+        </i>Revenue
+</span>
+<span>
+    <i class="legend-cogs"></i>Cost of goods
+</span>
+<span>
+    <i class="legend-expenses">
+
+    </i>Expenses
+</span>
+</div>
 <div class="chart-summary"><strong><?= count($dailyRows) ?> reporting days</strong><span>Daily amounts in Kenyan shillings (KSh)</span></div><div class="bar-chart" role="img" aria-label="Daily comparison of revenue, cost of goods sold and operating expenses">
 <?php foreach($dailyRows as $day): ?><div class="bar-day"><div class="bar-values"><span class="revenue-bar" style="height:<?= max(2,((float)$day['revenue']/$chartMax)*150) ?>px" title="Revenue KSh <?= number_format((float)$day['revenue'],2) ?>"></span><span class="cogs-bar" style="height:<?= max(2,((float)$day['cogs']/$chartMax)*150) ?>px" title="Cost of goods KSh <?= number_format((float)$day['cogs'],2) ?>"></span><span class="expenses-bar" style="height:<?= max(2,((float)$day['expenses']/$chartMax)*150) ?>px" title="Expenses KSh <?= number_format((float)$day['expenses'],2) ?>"></span></div><small><?= htmlspecialchars(date('d M',strtotime($day['report_date']))) ?></small></div><?php endforeach; ?>
 </div><p class="muted small-note">Bar heights are scaled to the highest daily value in the selected period. Hover over a bar to see its amount.</p><?php endif; ?></section>
