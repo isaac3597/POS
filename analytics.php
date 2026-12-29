@@ -50,7 +50,12 @@ $margin=$revenue>0?($gross/$revenue)*100:0; $netMargin=$revenue>0?($net/$revenue
         <a href="pos.php">New sale</a>
         <a href="sales.php">Sales</a>
         <a href="users.php">Staff accounts</a>
-        <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin</span><a href="logout.php">Sign out</a></nav></header>
+        <span class="nav-user">
+            <?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · Admin
+        </span>
+        <a href="logout.php">Sign out</a>
+    </nav>
+</header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">ADMIN REPORTS</p><h1>Profit & Loss</h1><p class="muted">Business performance for the selected period.</p></div></section>
 <?php if($expenseMessage): ?><div class="notice <?= str_contains($expenseMessage,'recorded')?'success':'error' ?>"><?= htmlspecialchars($expenseMessage) ?></div><?php endif; ?>
 <section class="panel"><h2>Reporting period</h2><form method="get" class="filter-form"><label>From<input type="date" name="from" value="<?= htmlspecialchars($from) ?>" required></label><label>To<input type="date" name="to" value="<?= htmlspecialchars($to) ?>" required></label><button class="button">View report</button></form></section>
