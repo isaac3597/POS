@@ -90,4 +90,28 @@ $expired=0; $soon=0; foreach($rows as $r){if($r['expiry_status']==='Expired')$ex
                             <td>
                                 <?=htmlspecialchars($r['expiry_date'])?>
                             </td>
-                            <td><?=htmlspecialchars($r['date_source'])?></td><td><span class="status-pill <?= $r['expiry_status']==='Expired'?'expired':'pending' ?>"><?=htmlspecialchars($r['expiry_status'])?></span></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="6">No expiry dates recorded. Add a date when editing a product or receiving a purchase order.</td></tr><?php endif;?></tbody></table></div><p class="muted small-note">Expiry alerts include dates entered directly on product records for existing stock and batch dates recorded through purchase orders. For deliveries with different expiry dates, use purchase orders to track each batch separately.</p></section></main></body></html>
+                            <td>
+                                <?=htmlspecialchars($r['date_source'])?>
+                            </td>
+                            <td>
+                                <span class="status-pill <?= $r['expiry_status']==='Expired'?'expired':'pending' ?>"><?=htmlspecialchars($r['expiry_status'])?>
+                            </span>
+                        </td>
+                    </tr>
+                    <?php endforeach;?><?php if(!$rows):?>
+                        <tr>
+                            <td colspan="6">No expiry dates recorded. Add a date when editing a product or receiving a purchase order.
+
+                            </td>
+                        </tr>
+                        <?php endif;?>
+                    </tbody>
+                </table>
+            </div>
+            <p class="muted small-note">Expiry alerts include dates entered directly on product records for existing stock and batch dates recorded through purchase orders. For deliveries with different expiry dates, use purchase orders to track each batch separately.
+
+            </p>
+        </section>
+    </main>
+</body>
+</html>
