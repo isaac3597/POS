@@ -38,4 +38,31 @@ $expired=0; $soon=0; foreach($rows as $r){if($r['expiry_status']==='Expired')$ex
             <section class="welcome">
                 <div>
                     <p class="eyebrow">INVENTORY CONTROL</p>
-                    <h1><?= $filter === 'soon' ? 'Products expiring in 30 days' : 'Expiry-date tracking' ?></h1><p class="muted">Review expired stock and batches approaching their expiry date.</p></div></section><?php if ($filter === 'soon'): ?><p><a class="text-link" href="expiry.php">← View all expiry alerts</a></p><?php endif; ?><section class="stats"><article class="stat"><span>Expired batches</span><strong class="danger-text"><?=$expired?></strong></article><article class="stat"><span>Expiring within 30 days</span><strong class="warning-text"><?=$soon?></strong></article><article class="stat"><span>Listed batches</span><strong><?=count($rows)?></strong></article></section><section class="panel"><h2>Expiry notifications · Next 90 days</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Stock / quantity</th><th>Expiry date</th><th>Source</th><th>Status</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=htmlspecialchars($r['name'])?></td><td><?=htmlspecialchars($r['sku'])?></td><td><?=(int)$r['quantity_remaining']?></td><td><?=htmlspecialchars($r['expiry_date'])?></td><td><?=htmlspecialchars($r['date_source'])?></td><td><span class="status-pill <?= $r['expiry_status']==='Expired'?'expired':'pending' ?>"><?=htmlspecialchars($r['expiry_status'])?></span></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="6">No expiry dates recorded. Add a date when editing a product or receiving a purchase order.</td></tr><?php endif;?></tbody></table></div><p class="muted small-note">Expiry alerts include dates entered directly on product records for existing stock and batch dates recorded through purchase orders. For deliveries with different expiry dates, use purchase orders to track each batch separately.</p></section></main></body></html>
+                    <h1><?= $filter === 'soon' ? 'Products expiring in 30 days' : 'Expiry-date tracking' ?></h1>
+                    <p class="muted">Review expired stock and batches approaching their expiry date.</p>
+                </div>
+            </section><?php if ($filter === 'soon'): ?>
+                <p>
+                    <a class="text-link" href="expiry.php">← View all expiry alerts</a>
+                </p>
+                <?php endif; ?>
+                <section class="stats">
+                    <article class="stat">
+                        <span>Expired batches</span>
+                        <strong class="danger-text"><?=$expired?></strong>
+                    </article>
+                    <article class="stat">
+                        <span>Expiring within 30 days</span>
+                        <strong class="warning-text"><?=$soon?>
+                    </strong>
+                </article>
+                <article class="stat">
+                    <span>Listed batches</span>
+                    <strong><?=count($rows)?>
+                </strong>
+            </article>
+        </section>
+        <section class="panel">
+            <h2>Expiry notifications · Next 90 days</h2>
+            <div class="table-wrap">
+                <table><thead><tr><th>Product</th><th>SKU</th><th>Stock / quantity</th><th>Expiry date</th><th>Source</th><th>Status</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=htmlspecialchars($r['name'])?></td><td><?=htmlspecialchars($r['sku'])?></td><td><?=(int)$r['quantity_remaining']?></td><td><?=htmlspecialchars($r['expiry_date'])?></td><td><?=htmlspecialchars($r['date_source'])?></td><td><span class="status-pill <?= $r['expiry_status']==='Expired'?'expired':'pending' ?>"><?=htmlspecialchars($r['expiry_status'])?></span></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="6">No expiry dates recorded. Add a date when editing a product or receiving a purchase order.</td></tr><?php endif;?></tbody></table></div><p class="muted small-note">Expiry alerts include dates entered directly on product records for existing stock and batch dates recorded through purchase orders. For deliveries with different expiry dates, use purchase orders to track each batch separately.</p></section></main></body></html>
