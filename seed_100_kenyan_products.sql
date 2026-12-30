@@ -110,3 +110,6 @@ INSERT INTO products (name, sku, price, stock) VALUES
 -- Populate indicative buying prices for demo products (80% of selling price).
 -- Replace these estimates with actual supplier costs before relying on profit reports.
 UPDATE products SET cost_price = ROUND(price * 0.80, 2) WHERE cost_price = 0 AND price > 0;
+
+-- After importing this seed file, run categorize_existing_products.sql to
+-- assign the seeded products to their appropriate supermarket categories.
