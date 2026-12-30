@@ -83,4 +83,14 @@ try {
         <link rel="stylesheet" href="style.css?v=20261223-premium">
     </head>
     <body>
-        <main class="container narrow"><section class="panel"><h1>Sale could not be completed</h1><p><?= htmlspecialchars($error ?? 'An unexpected error occurred.') ?></p><a class="button" href="pos.php">Return to POS</a></section></main></body></html>
+        <main class="container narrow">
+            <section class="panel">
+                <h1>Sale could not be completed</h1>
+                <p>
+                    <?= htmlspecialchars($error ?? 'An unexpected error occurred.') ?>
+                </p>
+                <a class="button" href="pos.php">Return to POS</a>
+            </section>
+        </main>
+    </body>
+    </html>
