@@ -9,8 +9,8 @@ $lowStock=(int)$pdo->query("SELECT COUNT(*) FROM products WHERE stock BETWEEN 1 
 $outStock=(int)$pdo->query("SELECT COUNT(*) FROM products WHERE stock<=0")->fetchColumn();
 $txToday=(int)$pdo->query("SELECT COUNT(*) FROM sales WHERE DATE(created_at)=CURDATE()")->fetchColumn();
 $chart=$pdo->query("SELECT DATE(created_at) day, SUM(total) total FROM sales WHERE created_at>=DATE_SUB(CURDATE(),INTERVAL 6 DAY) GROUP BY DATE(created_at) ORDER BY day")->fetchAll();
-$expirySoon=$isAdmin?(int)$pdo->query("SELECT (SELECT COUNT(*) FROM product_batches WHERE quantity_remaining>0 AND expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(),INTERVAL 30 DAY)) + (SELECT COUNT(*) FROM products WHERE stock>0 AND expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(),INTERVAL 30 DAY))")->fetchColumn():0;
-$expired=$isAdmin?(int)$pdo->query("SELECT COUNT(*) FROM product_batches WHERE quantity_remaining>0 AND expiry_date<CURDATE()")->fetchColumn():0;
+$expirySoon=$isAdmin?(int)$pdo->query("SELECT COALESCE(SUM(quantity_remaining),0) FROM product_batches WHERE quantity_remaining>0 AND expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(),INTERVAL 30 DAY)")->fetchColumn()+(int)$pdo->query("SELECT COALESCE(SUM(p.stock),0) FROM products p WHERE p.stock>0 AND p.expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(),INTERVAL 30 DAY) AND NOT EXISTS (SELECT 1 FROM product_batches b WHERE b.product_id=p.id AND b.quantity_remaining>0)")->fetchColumn():0;
+$expired=$isAdmin?(int)$pdo->query("SELECT COALESCE(SUM(quantity_remaining),0) FROM product_batches WHERE quantity_remaining>0 AND expiry_date<CURDATE()")->fetchColumn()+(int)$pdo->query("SELECT COALESCE(SUM(p.stock),0) FROM products p WHERE p.stock>0 AND p.expiry_date<CURDATE() AND NOT EXISTS (SELECT 1 FROM product_batches b WHERE b.product_id=p.id AND b.quantity_remaining>0)")->fetchColumn():0;
 $lowRows=$isAdmin?$pdo->query("SELECT name,sku,stock FROM products WHERE stock<=5 ORDER BY stock,name LIMIT 10")->fetchAll():[];
 $topCashiers=$isAdmin?$pdo->query("SELECT u.full_name,COUNT(s.id) transactions,COALESCE(SUM(s.total),0) sales FROM users u LEFT JOIN sales s ON s.cashier_id=u.id AND DATE(s.created_at)=CURDATE() WHERE u.role='cashier' GROUP BY u.id ORDER BY sales DESC LIMIT 5")->fetchAll():[];
 $chartMax=max(array_map(fn($r)=>(float)$r['total'],$chart)?:[1]);
@@ -109,7 +109,7 @@ $chartMax=max(array_map(fn($r)=>(float)$r['total'],$chart)?:[1]);
 <?php if($isAdmin): ?>
     <a class="stat-link" href="expiry.php?filter=soon" aria-label="View products expiring within 30 days">
         <article class="stat">
-            <span>Expiring in 30 days 
+            <span>Units expiring in 30 days 
                 <small class="stat-action">View expiry alerts →</small>
             </span>
             <strong><?=$expirySoon?></strong>
@@ -123,7 +123,7 @@ $chartMax=max(array_map(fn($r)=>(float)$r['total'],$chart)?:[1]);
                 <a href="analytics.php">Full report</a>
             </div>
             <div class="sales-chart">
-                <?php for($i=6;$i>=0;$i--): $day=date('Y-m-d',strtotime("-$i days"));$amount=0;foreach($chart as $r){if($r['day']===$day){$amount=(float)$r['total'];break;}}$height=$chartMax>0?max(3,($amount/$chartMax)*150):3; ?><div class="chart-col"><strong>KSh <?=number_format($amount,0)?></strong><div class="chart-track"><div class="chart-bar" style="height:<?=$height?>px"></div></div><small><?=date('D',strtotime($day))?></small></div><?php endfor; ?></div></article><article class="panel"><h2>Inventory alerts</h2><div class="alert-line"><span>Low-stock products</span><b class="warning-text"><?=$lowStock?></b></div><div class="alert-line"><span>Out-of-stock products</span><b class="danger-text"><?=$outStock?></b></div><div class="alert-line"><span>Expiring batches (30 days)</span><b class="warning-text"><?=$expirySoon?></b></div><div class="alert-line"><span>Expired batches</span><b class="danger-text"><?=$expired?></b></div><p><a href="expiry.php">Review expiry notifications →</a></p></article></section>
+                <?php for($i=6;$i>=0;$i--): $day=date('Y-m-d',strtotime("-$i days"));$amount=0;foreach($chart as $r){if($r['day']===$day){$amount=(float)$r['total'];break;}}$height=$chartMax>0?max(3,($amount/$chartMax)*150):3; ?><div class="chart-col"><strong>KSh <?=number_format($amount,0)?></strong><div class="chart-track"><div class="chart-bar" style="height:<?=$height?>px"></div></div><small><?=date('D',strtotime($day))?></small></div><?php endfor; ?></div></article><article class="panel"><h2>Inventory alerts</h2><div class="alert-line"><span>Low-stock products</span><b class="warning-text"><?=$lowStock?></b></div><div class="alert-line"><span>Out-of-stock products</span><b class="danger-text"><?=$outStock?></b></div><div class="alert-line"><span>Expiring batches (30 days)</span><b class="warning-text"><?=$expirySoon?></b></div><div class="alert-line"><span>Expired units</span><b class="danger-text"><?=$expired?></b></div><p><a href="expiry.php">Review expiry notifications →</a></p></article></section>
 <section class="dashboard-grid">
     <article class="panel">
         <div class="panel-heading">

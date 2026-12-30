@@ -105,3 +105,14 @@ PRODUCT PHOTOS
 3. Sign in as administrator and open Products.
 4. Select a JPG, PNG or WEBP photo (maximum 3 MB) when adding a product, or use Change photo on an existing product and click Save changes.
 5. Product photos appear in the product list and on the New Sale product tiles.
+
+EXPIRED STOCK MANAGEMENT (NEW)
+1. Back up the simple_pos database first.
+2. Import expiry_setup.sql in phpMyAdmin after admin_features_setup.sql and analytics_setup.sql. This creates the expired-stock removal audit table.
+3. Sign in as administrator and open Expiry management from the dashboard/navigation.
+4. The page lists expired batch stock and legacy product-level stock separately, plus upcoming alerts for 7, 14 and 30 days and a 90-day list.
+5. Enter the quantity physically removed and a reason, then click Remove. Product stock and the corresponding batch quantity are reduced together; the product catalogue record remains.
+6. Use Print report to print the expiry report and removal history.
+7. Checkout now rejects expired product-level stock and will only consume unexpired batches. Expired batches are excluded from sale allocation.
+
+The estimated value of expired stock/removals uses the product buying cost (cost_price), not the selling price. Keep product buying costs accurate for meaningful estimates. Import expiry_setup.sql once; it is safe to run again.

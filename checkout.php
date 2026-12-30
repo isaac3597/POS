@@ -28,7 +28,7 @@ try {
     $pdo->beginTransaction();
     $items = [];
     $total = 0.0;
-    $getProduct = $pdo->prepare('SELECT id, name, price, cost_price, stock FROM products WHERE id = ? FOR UPDATE');
+    $getProduct = $pdo->prepare('SELECT id, name, price, cost_price, stock, expiry_date FROM products WHERE id = ? FOR UPDATE');
     foreach ($cart as $entry) {
         $id = filter_var($entry['id'] ?? null, FILTER_VALIDATE_INT);
         $quantity = filter_var($entry['quantity'] ?? null, FILTER_VALIDATE_INT);
@@ -36,6 +36,14 @@ try {
         $getProduct->execute([$id]);
         $product = $getProduct->fetch();
         if (!$product || $product['stock'] < $quantity) throw new RuntimeException('Insufficient stock for one or more products.');
+        // Validate sellable stock against expiry dates while holding the product row lock.
+        $batchCheck = $pdo->prepare('SELECT COUNT(*) batch_count, COALESCE(SUM(CASE WHEN expiry_date IS NULL OR expiry_date>=CURDATE() THEN quantity_remaining ELSE 0 END),0) sellable_qty FROM product_batches WHERE product_id=? AND quantity_remaining>0 FOR UPDATE');
+        $batchCheck->execute([$id]); $batchState = $batchCheck->fetch();
+        if ((int)$batchState['batch_count'] > 0) {
+            if ((int)$batchState['sellable_qty'] < $quantity) throw new RuntimeException('Not enough unexpired batch stock for ' . $product['name'] . '. Expired batches cannot be sold.');
+        } elseif (!empty($product['expiry_date']) && $product['expiry_date'] < date('Y-m-d')) {
+            throw new RuntimeException($product['name'] . ' has expired and cannot be sold.');
+        }
         $lineTotal = (float)$product['price'] * $quantity;
         $total += $lineTotal;
         $items[] = ['id'=>$id, 'name'=>$product['name'], 'price'=>(float)$product['price'], 'cost'=>(float)$product['cost_price'], 'quantity'=>$quantity, 'line_total'=>$lineTotal];
@@ -56,7 +64,7 @@ try {
         $insertItem->execute([$saleId, $item['id'], $item['name'], $item['quantity'], $item['price'], $item['cost'], $item['line_total']]);
         $updateStock->execute([$item['quantity'], $item['id']]);
         // Reduce recorded expiry batches in FIFO order; products without batch records remain sellable.
-        $batchQ = $pdo->prepare('SELECT id, quantity_remaining FROM product_batches WHERE product_id=? AND quantity_remaining>0 ORDER BY (expiry_date IS NULL), expiry_date, id FOR UPDATE');
+        $batchQ = $pdo->prepare('SELECT id, quantity_remaining FROM product_batches WHERE product_id=? AND quantity_remaining>0 AND (expiry_date IS NULL OR expiry_date>=CURDATE()) ORDER BY (expiry_date IS NULL), expiry_date, id FOR UPDATE');
         $batchQ->execute([$item['id']]);
         $remaining = (int)$item['quantity'];
         $batchUpdate = $pdo->prepare('UPDATE product_batches SET quantity_remaining=quantity_remaining-? WHERE id=?');
