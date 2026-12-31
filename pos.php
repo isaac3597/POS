@@ -31,6 +31,23 @@ $products = (!$isCashier || $openShift) ? $pdo->query('SELECT id, name, sku, pri
 <div class="panel cart-panel">
     <h2>Current cart</h2>
     <div id="cart-items" class="cart-items">
-        <p class="muted">Choose a product to add it to the cart.</p></div><div class="total-row"><span>Total</span><strong id="cart-total">KSh 0.00</strong></div>
-<form method="post" action="checkout.php" id="checkout-form"><input type="hidden" name="cart" id="cart-data"><label>Amount paid (KSh)<input type="number" name="amount_paid" id="amount-paid" min="0" step="0.01" required></label><label>Payment method<select name="payment_method"><option>Cash</option><option>M-Pesa</option><option>Card</option></select></label><button class="button full" type="submit" id="checkout-button" disabled>Complete sale</button></form>
+        <p class="muted">Choose a product to add it to the cart.</p>
+    </div>
+    <div class="total-row">
+        <span>Total</span>
+        <strong id="cart-total">KSh 0.00</strong>
+    </div>
+<form method="post" action="checkout.php" id="checkout-form">
+    <input type="hidden" name="cart" id="cart-data">
+    <label>Amount paid (KSh)
+        <input type="number" name="amount_paid" id="amount-paid" min="0" step="0.01" required>
+    </label>
+    <label>Payment method
+        <select name="payment_method">
+            <option>Cash</option>
+            <option>M-Pesa</option>
+            <option>Card</option>
+        </select>
+    </label>
+    <button class="button full" type="submit" id="checkout-button" disabled>Complete sale</button></form>
 </div></section><?php endif; ?></main><script src="pos.js"></script></body></html>
