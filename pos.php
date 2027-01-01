@@ -50,4 +50,9 @@ $products = (!$isCashier || $openShift) ? $pdo->query('SELECT id, name, sku, pri
         </select>
     </label>
     <button class="button full" type="submit" id="checkout-button" disabled>Complete sale</button></form>
-</div></section><?php endif; ?></main><script src="pos.js"></script></body></html>
+</div>
+</section><?php endif; ?>
+</main>
+<script src="pos.js"></script>
+</body>
+</html>
