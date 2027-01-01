@@ -62,10 +62,36 @@ $branches=$pdo->query('SELECT * FROM branches ORDER BY id')->fetchAll();
         <a href="logout.php">Sign out</a>
     </nav>
 </header>
-<main class="container"><section class="welcome"><div><p class="eyebrow">ADMINISTRATION</p><h1>Operations centre</h1><p class="muted">Customers, inventory controls, branches, supplier payments and audit records.</p></div></section>
-<?php if($msg):?><div class="notice success"><?=htmlspecialchars($msg)?></div><?php endif;?><?php if($err):?><div class="notice error"><?=htmlspecialchars($err)?></div><?php endif;?>
+<main class="container">
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Operations centre</h1>
+            <p class="muted">Customers, inventory controls, branches, supplier payments and audit records.</p>
+        </div>
+    </section>
+<?php if($msg):?>
+    <div class="notice success"><?=htmlspecialchars($msg)?></div>
+    <?php endif;?><?php if($err):?>
+        <div class="notice error"><?=htmlspecialchars($err)?></div>
+        <?php endif;?>
 <section class="feature-grid">
-<article class="feature-card"><h2>Product categories</h2><form method="post"><input type="hidden" name="action" value="category"><label>Category name<input name="name" required placeholder="Beverages"></label><label>Description<input name="description"></label><button class="button">Add category</button></form><p class="small">Categories are recorded here; assign products to categories from the product editor after setup.</p><?php foreach($cats as $c):?><p><?=htmlspecialchars($c['name'])?></p><?php endforeach;?></article>
+<article class="feature-card">
+    <h2>Product categories</h2>
+    <form method="post">
+        <input type="hidden" name="action" value="category">
+        <label>Category name
+            <input name="name" required placeholder="Beverages">
+        </label>
+        <label>Description
+            <input name="description"></label>
+            <button class="button">Add category</button>
+        </form>
+        <p class="small">Categories are recorded here; assign products to categories from the product editor after setup.</p>
+        <?php foreach($cats as $c):?>
+            <p><?=htmlspecialchars($c['name'])?></p>
+            <?php endforeach;?>
+        </article>
 <article class="feature-card"><h2>Customer management</h2><form method="post"><input type="hidden" name="action" value="customer"><label>Full name<input name="full_name" required></label><label>Phone<input name="phone"></label><label>Email<input name="email" type="email"></label><button class="button">Add customer</button></form><p class="small">Customer profiles and loyalty points.</p><?php foreach($customers as $c):?><p><?=htmlspecialchars($c['full_name'])?> · <?=htmlspecialchars($c['phone']??'—')?> · <?= (int)$c['loyalty_points']?> points</p><?php endforeach;?></article>
 <article class="feature-card"><h2>Stock adjustment</h2><form method="post"><input type="hidden" name="action" value="adjust"><label>Product<select name="product_id"><?php foreach($products as $p):?><option value="<?=$p['id']?>"><?=htmlspecialchars($p['name'])?> (stock <?=$p['stock']?>)</option><?php endforeach;?></select></label><label>Quantity change (+/-)<input type="number" name="quantity_change" required></label><label>Reason<select name="reason"><?php foreach(['Damaged','Expired','Lost','Found','Correction','Other'] as $v):?><option><?=$v?></option><?php endforeach;?></select></label><label>Notes<input name="notes"></label><button class="button">Record adjustment</button></form></article>
 <article class="feature-card"><h2>Physical stocktake</h2><form method="post"><input type="hidden" name="action" value="stocktake"><label>Stocktake title<input name="title" required placeholder="December monthly stocktake"></label><button class="button">Start stocktake</button></form><?php foreach($stocktakes as $s):?><p>#<?=$s['id']?> <?=htmlspecialchars($s['title'])?> · <?=$s['status']?> <a href="stocktake.php?id=<?=$s['id']?>">Open count sheet</a></p><?php endforeach;?></article>
