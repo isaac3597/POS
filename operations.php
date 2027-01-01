@@ -92,8 +92,29 @@ $branches=$pdo->query('SELECT * FROM branches ORDER BY id')->fetchAll();
             <p><?=htmlspecialchars($c['name'])?></p>
             <?php endforeach;?>
         </article>
-<article class="feature-card"><h2>Customer management</h2><form method="post"><input type="hidden" name="action" value="customer"><label>Full name<input name="full_name" required></label><label>Phone<input name="phone"></label><label>Email<input name="email" type="email"></label><button class="button">Add customer</button></form><p class="small">Customer profiles and loyalty points.</p><?php foreach($customers as $c):?><p><?=htmlspecialchars($c['full_name'])?> · <?=htmlspecialchars($c['phone']??'—')?> · <?= (int)$c['loyalty_points']?> points</p><?php endforeach;?></article>
-<article class="feature-card"><h2>Stock adjustment</h2><form method="post"><input type="hidden" name="action" value="adjust"><label>Product<select name="product_id"><?php foreach($products as $p):?><option value="<?=$p['id']?>"><?=htmlspecialchars($p['name'])?> (stock <?=$p['stock']?>)</option><?php endforeach;?></select></label><label>Quantity change (+/-)<input type="number" name="quantity_change" required></label><label>Reason<select name="reason"><?php foreach(['Damaged','Expired','Lost','Found','Correction','Other'] as $v):?><option><?=$v?></option><?php endforeach;?></select></label><label>Notes<input name="notes"></label><button class="button">Record adjustment</button></form></article>
+<article class="feature-card">
+    <h2>Customer management</h2>
+    <form method="post">
+        <input type="hidden" name="action" value="customer">
+        <label>Full name
+            <input name="full_name" required>
+        </label>
+        <label>Phone
+            <input name="phone">
+        </label>
+        <label>Email
+            <input name="email" type="email">
+        </label>
+        <button class="button">Add customer</button>
+    </form>
+    <p class="small">Customer profiles and loyalty points.</p>
+    <?php foreach($customers as $c):?>
+        <p><?=htmlspecialchars($c['full_name'])?> · <?=htmlspecialchars($c['phone']??'—')?> · <?= (int)$c['loyalty_points']?> points
+    </p>
+    <?php endforeach;?>
+    </article>
+<article class="feature-card">
+    <h2>Stock adjustment</h2><form method="post"><input type="hidden" name="action" value="adjust"><label>Product<select name="product_id"><?php foreach($products as $p):?><option value="<?=$p['id']?>"><?=htmlspecialchars($p['name'])?> (stock <?=$p['stock']?>)</option><?php endforeach;?></select></label><label>Quantity change (+/-)<input type="number" name="quantity_change" required></label><label>Reason<select name="reason"><?php foreach(['Damaged','Expired','Lost','Found','Correction','Other'] as $v):?><option><?=$v?></option><?php endforeach;?></select></label><label>Notes<input name="notes"></label><button class="button">Record adjustment</button></form></article>
 <article class="feature-card"><h2>Physical stocktake</h2><form method="post"><input type="hidden" name="action" value="stocktake"><label>Stocktake title<input name="title" required placeholder="December monthly stocktake"></label><button class="button">Start stocktake</button></form><?php foreach($stocktakes as $s):?><p>#<?=$s['id']?> <?=htmlspecialchars($s['title'])?> · <?=$s['status']?> <a href="stocktake.php?id=<?=$s['id']?>">Open count sheet</a></p><?php endforeach;?></article>
 <article class="feature-card"><h2>Supplier payments</h2><form method="post"><input type="hidden" name="action" value="supplier_payment"><label>Supplier<select name="supplier_id" required><?php foreach($suppliers as $s):?><option value="<?=$s['id']?>"><?=htmlspecialchars($s['name'])?></option><?php endforeach;?></select></label><label>Amount (KSh)<input name="amount" type="number" min=".01" step=".01" required></label><label>Method<input name="payment_method" value="Cash" required></label><label>Reference<input name="reference_no"></label><label>Date<input name="payment_date" type="date" value="<?=date('Y-m-d')?>"></label><button class="button">Record payment</button></form><?php foreach($payments as $p):?><p><?=htmlspecialchars($p['supplier'])?> · KSh <?=number_format($p['amount'],2)?> · <?=htmlspecialchars($p['payment_date'])?></p><?php endforeach;?></article>
 <article class="feature-card"><h2>Branches</h2><form method="post"><input type="hidden" name="action" value="branch"><label>Branch name<input name="name" required></label><label>Branch code<input name="code" required></label><label>Address<input name="address"></label><label>Phone<input name="phone"></label><button class="button">Add branch</button></form><?php foreach($branches as $b):?><p><?=htmlspecialchars($b['name'])?> (<?=htmlspecialchars($b['code'])?>)</p><?php endforeach;?></article>
