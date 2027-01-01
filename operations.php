@@ -44,8 +44,24 @@ $branches=$pdo->query('SELECT * FROM branches ORDER BY id')->fetchAll();
 .feature-card form{display:grid;gap:9px}
 .feature-card input,.feature-card select,.feature-card textarea{width:100%;padding:9px;border:1px solid #ccd5e0;border-radius:7px}
 .feature-card label{font-size:13px;font-weight:600}.wide{grid-column:1/-1}.table-wrap{overflow:auto}.small{font-size:12px;color:#657386}
-</style></head><body>
-<header class="topbar"><a class="brand" href="index.php"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket"></a><nav><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="pos.php">New sale</a><a href="sales.php">Sales</a><a href="analytics.php">Profit &amp; Loss</a><a class="active" href="operations.php">More features</a><a href="users.php">Staff</a><a href="logout.php">Sign out</a></nav></header>
+</style>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="index.php">
+        <img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket">
+    </a>
+    <nav>
+        <a href="index.php">Dashboard</a>
+        <a href="products.php">Products</a>
+        <a href="pos.php">New sale</a>
+        <a href="sales.php">Sales</a>
+        <a href="analytics.php">Profit &amp; Loss</a>
+        <a class="active" href="operations.php">More features</a>
+        <a href="users.php">Staff</a>
+        <a href="logout.php">Sign out</a>
+    </nav>
+</header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">ADMINISTRATION</p><h1>Operations centre</h1><p class="muted">Customers, inventory controls, branches, supplier payments and audit records.</p></div></section>
 <?php if($msg):?><div class="notice success"><?=htmlspecialchars($msg)?></div><?php endif;?><?php if($err):?><div class="notice error"><?=htmlspecialchars($err)?></div><?php endif;?>
 <section class="feature-grid">
