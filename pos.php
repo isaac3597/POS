@@ -38,7 +38,19 @@ $products = (!$isCashier || $openShift) ? $pdo->query('SELECT id, name, sku, pri
         <a href="logout.php">Sign out</a>
     </nav>
 </header>
-<main class="container"><section class="welcome"><div><p class="eyebrow">CHECKOUT</p><h1>New sale</h1><p class="muted">Select products, enter quantities and complete payment.</p></div><?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a class="button secondary" href="products.php">Manage products</a><?php endif; ?></section>
+<main class="container">
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">CHECKOUT</p>
+            <h1>New sale</h1>
+            <p class="muted">Select products, enter quantities and complete payment.</p>
+        </div>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+            <a class="button secondary" href="products.php">Manage products
+
+            </a>
+            <?php endif; ?>
+        </section>
 <?php if ($isCashier && !$openShift): ?>
 <section class="panel"><div class="notice error"><strong>Shift required.</strong> You must open a cashier shift before making sales.</div><p>Start your shift to access the checkout screen.</p><a class="button" href="shifts.php">Open my shift</a></section>
 <?php elseif (!$products): ?><section class="panel"><p>No products with stock are available. <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Add products</a><?php endif; ?></p></section><?php else: ?>
