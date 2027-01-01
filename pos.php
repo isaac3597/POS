@@ -20,14 +20,24 @@ $products = (!$isCashier || $openShift) ? $pdo->query('SELECT id, name, sku, pri
         <link rel="stylesheet" href="style.css?v=20261223-premium">
     </head>
     <body>
-<header class="topbar"><a class="brand" href="index.php" aria-label="Pamoja Supermarket home"><img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo"></a><nav>
+<header class="topbar">
+    <a class="brand" href="index.php" aria-label="Pamoja Supermarket home">
+        <img src="assets/pamoja-supermarket-logo.png" alt="Pamoja Supermarket logo">
+    </a>
+    <nav>
         <a href="index.php">Dashboard</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="products.php">Products</a><?php endif; ?>
-        <a href="pos.php">New sale</a><a href="sales.php">Sales</a><?php if (($_SESSION['role'] ?? '') === 'cashier'): ?><a href="shifts.php">My shift</a><?php endif; ?>
-        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="analytics.php">Profit &amp; Loss</a><a href="users.php">Staff accounts</a><?php endif; ?>
+        <a href="pos.php">New sale</a>
+        <a href="sales.php">Sales</a><?php if (($_SESSION['role'] ?? '') === 'cashier'): ?>
+            <a href="shifts.php">My shift</a><?php endif; ?>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a href="analytics.php">Profit &amp; Loss
+
+        </a>
+        <a href="users.php">Staff accounts</a><?php endif; ?>
         <span class="nav-user"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?> · <?= htmlspecialchars(ucfirst($_SESSION['role'] ?? '')) ?></span>
         <a href="logout.php">Sign out</a>
-    </nav></header>
+    </nav>
+</header>
 <main class="container"><section class="welcome"><div><p class="eyebrow">CHECKOUT</p><h1>New sale</h1><p class="muted">Select products, enter quantities and complete payment.</p></div><?php if (($_SESSION['role'] ?? '') === 'admin'): ?><a class="button secondary" href="products.php">Manage products</a><?php endif; ?></section>
 <?php if ($isCashier && !$openShift): ?>
 <section class="panel"><div class="notice error"><strong>Shift required.</strong> You must open a cashier shift before making sales.</div><p>Start your shift to access the checkout screen.</p><a class="button" href="shifts.php">Open my shift</a></section>
